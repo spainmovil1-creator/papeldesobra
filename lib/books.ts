@@ -89,7 +89,7 @@ export const INITIAL_BOOKS: Book[] = [
     longDescription: 'Te prometieron un futuro: estudiar, encontrar un trabajo estable, comprar una casa. Te ha tocado otro: inteligencia artificial que reescribe los oficios, empleos que se vuelven precarios y un dinero que ya no rinde como antes. Este libro mira ese cambio de reglas de frente y se pregunta cómo construir estabilidad y un camino propio cuando el mapa que te dieron ya no sirve.',
     pages: 107, format: 'ebook y tapa blanda',
     // Portada pendiente de subir al repo (binario): ver ESTADO.md.
-    coverImage: '/images/te-prometieron-un-futuro.jpg',
+    coverImage: '/images/te-prometieron-un-futuro.png',
     amazonUrl: 'https://www.amazon.es/dp/B0HR26WDXD',
   },
   {
