@@ -97,7 +97,7 @@ export default function FeaturedBook({ onSelectBook }: FeaturedBookProps) {
               </div>
               <div className="bg-[#F5F1E9] p-3 border border-[#DED7CC]">
                 <span className="block text-[#77736D] uppercase tracking-wider mb-1">Dimensiones</span>
-                <span className="font-medium">15,24 x 22,86 cm (6 x 9")</span>
+                <span className="font-medium">15,24 x 22,86 cm</span>
               </div>
               <div className="bg-[#F5F1E9] p-3 border border-[#DED7CC] col-span-2 sm:col-span-1">
                 <span className="block text-[#77736D] uppercase tracking-wider mb-1">Valoración</span>
