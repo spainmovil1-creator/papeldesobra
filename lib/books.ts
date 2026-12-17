@@ -187,7 +187,7 @@ export const INITIAL_BOOKS: Book[] = [
     format: 'ebook y tapa blanda',
     // Portada pendiente de subir al repo (binario): la actual
     // el-sillon-de-la-calma.png es una copia de la de El cierre invisible.
-    coverImage: '/images/el-sillon-de-la-calma.jpg',
+    coverImage: '/images/El%20sill%C3%B3n%20de%20la%20calmasimplechatgpt.jpg',
     amazonUrl: 'https://www.amazon.es/dp/B0HTFH3XDL',
   },
 ];
