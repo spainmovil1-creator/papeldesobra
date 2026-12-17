@@ -33,7 +33,7 @@ export default function FeaturedBook({ onSelectBook }: FeaturedBookProps) {
           </div>
           <div className="mt-4 md:mt-0">
             <span className="font-sans text-xs tracking-wider text-[#77736D] uppercase bg-[#F5F1E9] px-4 py-2 border border-[#DED7CC]">
-              Edición Coleccionista con Solapas
+              Tapa blanda · 6 x 9 pulgadas
             </span>
           </div>
         </div>
@@ -97,7 +97,7 @@ export default function FeaturedBook({ onSelectBook }: FeaturedBookProps) {
               </div>
               <div className="bg-[#F5F1E9] p-3 border border-[#DED7CC]">
                 <span className="block text-[#77736D] uppercase tracking-wider mb-1">Dimensiones</span>
-                <span className="font-medium">15 x 23 cm</span>
+                <span className="font-medium">15,24 x 22,86 cm (6 x 9")</span>
               </div>
               <div className="bg-[#F5F1E9] p-3 border border-[#DED7CC] col-span-2 sm:col-span-1">
                 <span className="block text-[#77736D] uppercase tracking-wider mb-1">Valoración</span>
