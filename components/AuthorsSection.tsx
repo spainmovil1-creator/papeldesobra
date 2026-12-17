@@ -125,9 +125,7 @@ export default function AuthorsSection({ onSelectBook, refreshKey = 0 }: Authors
                           <h5 className="font-serif text-base font-medium text-[#20201E] group-hover:text-[#713B40] truncate">
                             {book.title}
                           </h5>
-                          <span className="font-sans text-xs text-[#77736D] block mt-0.5">
-                            {book.price.toFixed(2)} €
-                          </span>
+                          <span className="font-sans text-xs text-[#77736D] block mt-0.5">{book.categories.join(' · ')}</span>
                         </div>
                         <ChevronRight className="w-4 h-4 text-[#77736D] group-hover:text-[#713B40] transform group-hover:translate-x-1 transition-transform" />
                       </div>

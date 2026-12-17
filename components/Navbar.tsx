@@ -1,15 +1,14 @@
 'use client';
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Search, Shield } from 'lucide-react';
+import { Menu, X, Search } from 'lucide-react';
 
 interface NavbarProps {
   activeSection: string;
   setActiveSection: (section: string) => void;
   onOpenSearch: () => void;
-  onOpenAdmin: () => void;
 }
 
-export default function Navbar({ activeSection, setActiveSection, onOpenSearch, onOpenAdmin }: NavbarProps) {
+export default function Navbar({ activeSection, setActiveSection, onOpenSearch }: NavbarProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -98,14 +97,6 @@ export default function Navbar({ activeSection, setActiveSection, onOpenSearch, 
             <Search className="w-5 h-5" />
           </button>
 
-          <button
-            onClick={onOpenAdmin}
-            className="p-2 text-[#20201E] hover:text-[#713B40] transition-colors rounded-full hover:bg-[#DED7CC]/30"
-            aria-label="Gestión Editorial"
-            title="Gestión Editorial (Admin)"
-          >
-            <Shield className="w-5 h-5" />
-          </button>
 
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -134,16 +125,6 @@ export default function Navbar({ activeSection, setActiveSection, onOpenSearch, 
                 {item.label}
               </button>
             ))}
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onOpenAdmin();
-              }}
-              className="text-left text-lg font-serif py-2 text-[#713B40] font-medium flex items-center space-x-2"
-            >
-              <Shield className="w-5 h-5" />
-              <span>Gestión Editorial</span>
-            </button>
           </nav>
         </div>
       )}

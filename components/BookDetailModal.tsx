@@ -34,7 +34,7 @@ export default function BookDetailModal({ bookId, onClose, onSelectAuthor }: Boo
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 p-6 md:p-12">
           
-          {/* Left Column: Cover & Price */}
+          {/* Left Column: Cover */}
           <div className="md:col-span-5 flex flex-col items-center">
             <div className="w-full bg-[#F5F1E9] p-6 border border-[#DED7CC] shadow-inner mb-6">
               <div className="aspect-[3/4] relative overflow-hidden shadow-lg bg-white flex items-center justify-center p-3 border border-[#DED7CC]/40">
@@ -48,10 +48,7 @@ export default function BookDetailModal({ bookId, onClose, onSelectAuthor }: Boo
             </div>
 
             <div className="w-full bg-[#F5F1E9] p-4 border border-[#DED7CC] space-y-3">
-              <div className="flex justify-between items-center text-sm font-sans">
-                <span className="text-[#77736D]">Precio Edición:</span>
-                <span className="font-serif text-2xl font-semibold text-[#20201E]">{book.price.toFixed(2)} €</span>
-              </div>
+              <div className="flex justify-between items-center text-sm font-sans"><span className="text-[#77736D]">Formato:</span><span className="font-medium text-[#20201E]">{book.format}</span></div>
               <a
                 href={book.amazonUrl}
                 target="_blank"

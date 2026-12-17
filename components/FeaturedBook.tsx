@@ -56,13 +56,7 @@ export default function FeaturedBook({ onSelectBook }: FeaturedBookProps) {
                     referrerPolicy="no-referrer"
                   />
                 </div>
-                <div className="mt-6 flex items-center justify-between text-xs font-sans text-[#77736D]">
-                  <span>ISBN: {featuredBook.isbn || '978-84-94800-11-2'}</span>
-                  <span className="font-serif text-lg font-medium text-[#20201E]">
-                    {featuredBook.price.toFixed(2)} €
-                  </span>
-                </div>
-              </div>
+                <div className="mt-6 text-xs font-sans text-[#77736D]"><span>{featuredBook.format}</span></div></div>
             </div>
           </div>
 

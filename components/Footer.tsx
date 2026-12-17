@@ -72,9 +72,9 @@ export default function Footer({ setActiveSection }: FooterProps) {
             </h4>
             <ul className="space-y-2.5 font-sans text-sm text-[#FCFAF6]/80">
               <li>
-                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="flex items-center space-x-2 hover:text-[#FCFAF6] transition-colors">
+                <a href="https://www.instagram.com/papel_de_sobra/" target="_blank" rel="noopener noreferrer" className="flex items-center space-x-2 hover:text-[#FCFAF6] transition-colors">
                   <Instagram className="w-4 h-4 text-[#A38B68]" />
-                  <span>Instagram Oficial (@papeldesobra)</span>
+                  <span>Instagram (@papel_de_sobra)</span>
                 </a>
               </li>
               <li>

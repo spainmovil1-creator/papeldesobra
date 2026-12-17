@@ -1,20 +1,29 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Papel de Sobra — web
 
-# Run and deploy your AI Studio app
+Web escaparate de la editorial Papel de Sobra (papeldesobra.com), en Next.js
+con exportación estática para Cloudflare Pages.
 
-This contains everything you need to run your app locally.
+## Desarrollo
 
-View your app in AI Studio: https://ai.studio/apps/cc8d2d05-bd93-47fd-bdad-17a8dee04e2a
+```bash
+npm install
+npm run dev
+```
 
-## Run Locally
+## Publicación
 
-**Prerequisites:**  Node.js
+```bash
+npm run build   # genera out/
+```
 
+El despliegue previsto es Cloudflare Pages conectado a este repo: cada
+cambio aprobado en la rama principal se publica solo. Antes de conectar
+el despliegue hay que incorporar al repo las carpetas `habitos/` y
+`tarot/` y el archivo `_redirects` de la web actual, o esas páginas
+desaparecerían de papeldesobra.com.
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Catálogo
+
+Los datos de los libros viven en `lib/books.ts` y se editan en el repo.
+No se publican ISBN ni precios sin verificar. Las portadas viven en
+`public/images/`.
