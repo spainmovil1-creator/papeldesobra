@@ -117,7 +117,7 @@ export const INITIAL_BOOKS: Book[] = [
     amazonUrl: 'https://www.amazon.es/dp/B0HRVL69ZX',
   },
   {
-    id: 'las-tres-espanias', slug: 'las-tres-espanias',
+    id: 'las-tres-espanas', slug: 'las-tres-espanas',
     title: 'Las tres Españas',
     subtitle: 'Boomers, millennials y Generación Z llevan medio siglo repartiéndose la vivienda, las herencias y las pensiones',
     authorIds: ['jose-m-mestres'], authorNames: ['José M. Mestres'],
@@ -153,7 +153,7 @@ export const INITIAL_BOOKS: Book[] = [
     amazonUrl: 'https://www.amazon.es/dp/B0HSPVZQ65',
   },
   {
-    id: 'guia-de-viaje-historico-la-inquisicion-en-espania', slug: 'guia-de-viaje-historico-la-inquisicion-en-espania',
+    id: 'guia-de-viaje-historico-la-inquisicion-en-espana', slug: 'guia-de-viaje-historico-la-inquisicion-en-espana',
     title: 'Guía de viaje histórico: la Inquisición en España',
     subtitle: 'Recorre los escenarios del Santo Oficio: 15 rutas a pie por 10 ciudades españolas',
     authorIds: ['jose-m-mestres'], authorNames: ['José M. Mestres'],
