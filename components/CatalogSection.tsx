@@ -9,7 +9,7 @@ interface CatalogSectionProps {
   refreshKey?: number;
 }
 
-export default function CatalogSection({ onSelectBook, initialSearchQuery = '', refreshKey = 0 }: CatalogSectionProps) {
+export default function CatalogSection({ initialSearchQuery = '', refreshKey = 0 }: CatalogSectionProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>('Todos');
   const [selectedAuthor, setSelectedAuthor] = useState<string>('Todos');
   const [searchQuery, setSearchQuery] = useState<string>(initialSearchQuery);
@@ -149,9 +149,9 @@ export default function CatalogSection({ onSelectBook, initialSearchQuery = '', 
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {filteredBooks.map((book) => (
-              <div
+              <a
                 key={book.id}
-                onClick={() => onSelectBook(book.id)}
+                href={`/libros/${book.slug}/`}
                 className="group bg-[#F5F1E9] border border-[#DED7CC] p-5 flex flex-col justify-between cursor-pointer hover:shadow-xl transition-all duration-300 relative"
               >
                 <div>
@@ -186,7 +186,7 @@ export default function CatalogSection({ onSelectBook, initialSearchQuery = '', 
                     Ver ficha &rarr;
                   </span>
                 </div>
-              </div>
+              </a>
             ))}
           </div>
         )}

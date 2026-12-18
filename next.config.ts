@@ -4,6 +4,7 @@ import type { NextConfig } from 'next';
 // no necesita servidor. La salida queda en out/.
 const nextConfig: NextConfig = {
   output: 'export',
+  trailingSlash: true,
   images: { unoptimized: true },
 };
 

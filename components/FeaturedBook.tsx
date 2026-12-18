@@ -7,7 +7,7 @@ interface FeaturedBookProps {
   onSelectBook: (bookId: string) => void;
 }
 
-export default function FeaturedBook({ onSelectBook }: FeaturedBookProps) {
+export default function FeaturedBook(_props: FeaturedBookProps) {
   const [featuredBook] = useState<Book | null>(() => {
     const books = getStoredBooks();
     return books.find((b) => b.featured) || books[0] || null;
@@ -42,9 +42,9 @@ export default function FeaturedBook({ onSelectBook }: FeaturedBookProps) {
           
           {/* Large Cover Column */}
           <div className="lg:col-span-5 flex justify-center">
-            <div 
-              onClick={() => onSelectBook(featuredBook.id)}
-              className="relative group cursor-pointer w-full max-w-md"
+            <a
+              href={`/libros/${featuredBook.slug}/`}
+              className="relative group cursor-pointer w-full max-w-md block"
             >
               <div className="absolute -inset-3 bg-[#A38B68]/20 filter blur-lg rounded-lg transition-all group-hover:bg-[#713B40]/20"></div>
               <div className="bg-[#F5F1E9] p-6 shadow-2xl border border-[#DED7CC] relative transform transition-transform duration-500 group-hover:-translate-y-2">
@@ -57,7 +57,7 @@ export default function FeaturedBook({ onSelectBook }: FeaturedBookProps) {
                   />
                 </div>
                 <div className="mt-6 text-xs font-sans text-[#77736D]"><span>{featuredBook.format}</span></div></div>
-            </div>
+            </a>
           </div>
 
           {/* Editorial Info Column */}
@@ -108,12 +108,12 @@ export default function FeaturedBook({ onSelectBook }: FeaturedBookProps) {
             </div>
 
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center space-y-4 sm:space-y-0 sm:space-x-4 pt-4">
-              <button
-                onClick={() => onSelectBook(featuredBook.id)}
+              <a
+                href={`/libros/${featuredBook.slug}/`}
                 className="px-8 py-4 bg-[#20201E] text-[#FCFAF6] font-sans text-sm font-medium tracking-wider uppercase rounded-none hover:bg-[#713B40] transition-colors text-center"
               >
                 Ver ficha editorial completa
-              </button>
+              </a>
 
               <a
                 href={featuredBook.amazonUrl}

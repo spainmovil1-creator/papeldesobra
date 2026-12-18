@@ -7,7 +7,7 @@ interface NovedadesProps {
   onSelectBook: (bookId: string) => void;
 }
 
-export default function Novedades({ onSelectBook }: NovedadesProps) {
+export default function Novedades(_props: NovedadesProps) {
   const [newBooks] = useState<Book[]>(() => {
     const books = getStoredBooks();
     const filtered = books.filter((b) => b.isNew || b.featured).slice(0, 3);
@@ -33,9 +33,9 @@ export default function Novedades({ onSelectBook }: NovedadesProps) {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {newBooks.map((book) => (
-            <div
+            <a
               key={book.id}
-              onClick={() => onSelectBook(book.id)}
+              href={`/libros/${book.slug}/`}
               className="group bg-[#FCFAF6] border border-[#DED7CC] p-6 flex flex-col justify-between cursor-pointer hover:shadow-xl transition-all duration-300 relative"
             >
               <div>
@@ -73,7 +73,7 @@ export default function Novedades({ onSelectBook }: NovedadesProps) {
                   Ver Ficha &rarr;
                 </span>
               </div>
-            </div>
+            </a>
           ))}
         </div>
       </div>

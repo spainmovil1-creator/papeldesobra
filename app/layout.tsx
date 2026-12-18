@@ -2,14 +2,17 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://papeldesobra.com'),
   title: 'Papel de Sobra — Editorial Independiente',
   description: 'Proyecto editorial independiente: libros claros y bien estructurados sobre sociedad, empresa, desarrollo personal, dinero e historia. Catálogo completo con compra en Amazon.',
+  alternates: { canonical: 'https://papeldesobra.com/' },
   openGraph: {
     title: 'Papel de Sobra — Editorial Independiente',
     description: 'Libros para entender el presente. Si un libro no merece tu tiempo, es papel de sobra.',
     type: 'website',
     locale: 'es_ES',
-    url: 'https://papeldesobra.com',
+    url: 'https://papeldesobra.com/',
+    siteName: 'Papel de Sobra',
   },
   twitter: {
     card: 'summary_large_image',
@@ -37,11 +40,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               "@type": "Organization",
               "name": "Papel de Sobra",
               "url": "https://papeldesobra.com",
-              "logo": "https://papeldesobra.com/logo.png",
               "description": "Proyecto editorial independiente de libros de sociedad, empresa, desarrollo personal, dinero e historia.",
               "contactPoint": {
                 "@type": "ContactPoint",
-                "email": "contacto@papeldesobra.com",
+                "email": "papeldesobra@protonmail.com",
                 "contactType": "editorial"
               }
             })
