@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tarot sin memorizar — Las 8 Plantillas Imprimibles</title>
+<style>
+  @page {
+    size: 6in 9in;
+    margin: 0;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: #e9e9e9;
+    font-family: Georgia, "Times New Roman", serif;
+    color: #000000;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Barra de control superior solo en pantalla (se oculta al imprimir) */
+  .print-toolbar {
+    background-color: #1f1f1f;
+    color: #ffffff;
+    padding: 12px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 14px;
+  }
+
+  .print-toolbar span {
+    line-height: 1.4;
+  }
+
+  .print-btn {
+    background-color: #ffffff;
+    color: #111111;
+    border: none;
+    padding: 8px 16px;
+    font-weight: 700;
+    font-size: 13.5px;
+    border-radius: 4px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .print-btn:hover {
+    background-color: #f0f0f0;
+  }
+
+  /* Cada plantilla es una página exacta de 6 x 9 pulgadas */
+  .sheet {
+    width: 6in;
+    height: 9in;
+    background-color: #ffffff;
+    margin: 24px auto;
+    padding: 0.52in 0.58in 0.45in 0.65in;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+    page-break-after: always;
+    break-after: page;
+    overflow: hidden;
+  }
+
+  .sheet:last-of-type {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .sheet-header {
+    border-bottom: 1.5px solid #222222;
+    padding-bottom: 6px;
+    margin-bottom: 9px;
+  }
+
+  .sheet-title {
+    font-size: 12pt;
+    font-weight: bold;
+    letter-spacing: 0.2px;
+    line-height: 1.25;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .sheet-subtitle {
+    font-size: 8.6pt;
+    font-style: italic;
+    color: #2b2b2b;
+    line-height: 1.28;
+  }
+
+  .sheet-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  /* Bloques de escritura estilo tabla con cabecera sombreada */
+  .field-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid #333333;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .field-label {
+    background-color: #ebebeb;
+    border-bottom: 1px solid #333333;
+    padding: 5px 8px;
+    font-size: 9pt;
+    font-weight: bold;
+    line-height: 1.25;
+  }
+
+  .field-space {
+    flex: 1;
+    min-height: 0.42in;
+    background-color: #ffffff;
+    padding: 6px 8px;
+  }
+
+  .field-space.compact {
+    flex: 0 0 0.40in;
+  }
+
+  .field-space.medium {
+    flex: 1.1;
+  }
+
+  .field-space.tall {
+    flex: 1.5;
+  }
+
+  /* Estilos específicos Plantilla 5 (Checklist) */
+  .checklist {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+    padding: 4px 0;
+  }
+
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 9.6pt;
+    line-height: 1.32;
+    padding: 4px 2px;
+    border-bottom: 0.5px dotted #cccccc;
+  }
+
+  .checklist li:last-child {
+    border-bottom: none;
+  }
+
+  .checkbox-box {
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+    min-width: 13px;
+    border: 1.2px solid #222222;
+    margin-top: 2px;
+    background-color: #ffffff;
+  }
+
+  .total-row {
+    border-top: 1px solid #333333;
+    border-bottom: 1px solid #333333;
+    background-color: #f4f4f4;
+    padding: 7px 10px;
+    font-size: 9.4pt;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 6px;
+  }
+
+  .blank-line {
+    display: inline-block;
+    border-bottom: 1px solid #222222;
+    min-width: 55px;
+    height: 12px;
+  }
+
+  .blank-line.date {
+    min-width: 120px;
+  }
+
+  /* Estilos específicos Plantilla 6 (Fila final dividida) */
+  .split-box {
+    border: 1px solid #333333;
+    display: flex;
+    flex-direction: column;
+    flex: 0.9;
+  }
+
+  .split-header {
+    background-color: #ebebeb;
+    border-bottom: 1px solid #333333;
+    padding: 5px 8px;
+    font-size: 9pt;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .inline-checks {
+    font-weight: normal;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .inline-checks span {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* Estilos específicos Plantilla 8 (Tabla 21 días) */
+  .tracker-table {
+    width: 100%;
+    height: 100%;
+    border-collapse: collapse;
+    border: 1px solid #333333;
+    font-size: 8.4pt;
+  }
+
+  .tracker-table th {
+    background-color: #ebebeb;
+    border: 1px solid #333333;
+    padding: 4px 6px;
+    font-weight: bold;
+    text-align: left;
+  }
+
+  .tracker-table th.center,
+  .tracker-table td.center {
+    text-align: center;
+  }
+
+  .tracker-table td {
+    border: 1px solid #555555;
+    padding: 2px 6px;
+    height: 18px;
+  }
+
+  .tracker-table tr:nth-child(even) td {
+    background-color: #fafafa;
+  }
+
+  /* Pie de hoja */
+  .sheet-footer {
+    margin-top: 8px;
+  }
+
+  .tip-note {
+    font-size: 8.2pt;
+    font-style: italic;
+    color: #222222;
+    line-height: 1.28;
+    border-top: 0.75px solid #999999;
+    padding-top: 5px;
+    margin-bottom: 4px;
+  }
+
+  .page-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 7.8pt;
+    color: #555555;
+  }
+
+  @media print {
+    body {
+      background-color: #ffffff;
+    }
+    .print-toolbar {
+      display: none;
+    }
+    .sheet {
+      margin: 0;
+      box-shadow: none;
+      width: 6in;
+      height: 9in;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="print-toolbar">
+  <span><strong>Tarot sin memorizar</strong> — Las 8 Plantillas Imprimibles (6 × 9 pulgadas · Blanco y negro)</span>
+  <button class="print-btn" onclick="window.print()">Imprimir / Guardar PDF (Escala 100 %)</button>
+</div>
+
+<!-- ==================== PLANTILLA 1 ==================== -->
+<section class="sheet">
+  <header class="sheet-header">
+    <div class="sheet-title">PLANTILLA 1 · LECTURA DE UNA CARTA (EL MÉTODO ECO EN PAPEL)</div>
+    <div class="sheet-subtitle">Rellena a lápiz y no borres: tacha si cambias de idea. Una lectura atascada es material de aprendizaje.</div>
+  </header>
+
+  <div class="sheet-body">
+    <div class="field-table">
+      <div class="field-label">Tu pregunta (abierta, en presente y en primera persona)</div>
+      <div class="field-space compact"></div>
+    </div>
+    <div class="field-table">
+      <div class="field-label">Carta extraída (nombre y número)</div>
+      <div class="field-space compact"></div>
+    </div>
+    <div class="field-table">
+      <div class="field-label">E · Escanea — el titular de la imagen, como pie de foto (solo lo que ves)</div>
+      <div class="field-space medium"></div>
+    </div>
+    <div class="field-table">
+      <div class="field-label">C · Conecta — qué emoción, recuerdo o situación de tu vida toca esta escena</div>
+      <div class="field-space medium"></div>
+    </div>
+    <div class="field-table">
+      <div class="field-label">O · Ofrece — el mensaje final para tu pregunta («Veo..., siento..., y eso me dice...»)</div>
+      <div class="field-space tall"></div>
+    </div>
+    <div class="field-table">
+      <div class="field-label">¿Criterio de éxito cumplido? (Sí / No) y por qué</div>
+      <div class="field-space compact"></div>
+    </div>
+  </div>
+
+  <footer class="sheet-footer">
+    <div class="tip-note">✦ Si el criterio salió «no», señala en qué paso se rompió la lectura y repite mañana con la misma carta.</div>
+    <div class="page-meta">
+      <span>Plantilla 1 · Lectura de una carta</span>
+      <span>Página 1 de 8</span>
+    </div>
+  </footer>
+</section>
+
+<!-- ==================== PLANTILLA 2 ==================== -->
+<section class="sheet">
+  <header class="sheet-header">
+    <div class="sheet-title">PLANTILLA 2 · CARTA ÚNICA PARA DECISIONES</div>
+    <div class="sheet-subtitle">Una decisión por hoja. Si la carta no parece encajar con la pregunta, anótalo: quizá tu duda real era otra.</div>
+  </header>
+
+  <div class="sheet-body">
+    <div class="field-table">
+      <div class="field-label">La decisión que estás valorando</div>
+      <div class="field-space compact"></div>
+    </div>
+    <div class="field-table">
+      <div class="field-label">Carta extraída</div>
+      <div class="field-space compact"></div>
+    </div>
+    <div class="field-table">
+      <div class="field-label">La situación — qué muestra la escena respecto a tu decisión</div>
+      <div class="field-space tall"></div>
+    </div>
+    <div class="field-table">
+      <div class="field-label">El llamado — qué te invita la escena a mirar de frente o a hacer</div>
+      <div class="field-space medium"></div>
+    </div>
+    <div class="field-table">
+      <div class="field-label">El primer paso pequeño (concreto y realizable hoy o esta semana)</div>
+      <div class="field-space medium"></div>
+    </div>
+  </div>
+
+  <footer class="sheet-footer">
+    <div class="tip-note">✦ Un paso pequeño y con fecha vale más que una profecía: si no puedes hacerlo esta semana, hazlo más pequeño.</div>
+    <div class="page-meta">
+      <span>Plantilla 2 · Carta única para decisiones</span>
+      <span>Página 2 de 8</span>
+    </div>
+  </footer>
+</section>
+
+<!-- ==================== PLANTILLA 3 ==================== -->
+<section class="sheet">
+  <header class="sheet-header">
+    <div class="sheet-title">PLANTILLA 3 · TIRADA DE TRES CARTAS CON PUENTE</div>
+    <div class="sheet-subtitle">Lee primero las tres cartas por separado y solo después escribe el puente que las une en una sola frase.</div>
+  </header>
+
+  <div class="sheet-body">
+    <div class="field-table">
+      <div class="field-label">Tu pregunta</div>
+      <div class="field-space compact"></div>
+    </div>
+    <div class="field-table">
+      <div class="field-label">Carta 1 · La raíz — qué hay debajo de tu pregunta</div>
+      <div class="field-space medium"></div>
+    </div>
+    <div class="field-table">
+      <div class="field-label">Carta 2 · El cruce — qué energía atraviesa la situación ahora</div>
+      <div class="field-space medium"></div>
+    </div>
+    <div class="field-table">
+      <div class="field-label">Carta 3 · La dirección — hacia dónde se mueve todo</div>
+      <div class="field-space medium"></div>
+    </div>
+    <div class="field-table">
+      <div class="field-label">El puente — la historia completa en una sola frase (usa «y», «pero» o «porque»)</div>
+      <div class="field-space tall"></div>
+    </div>
+  </div>
+
+  <footer class="sheet-footer">
+    <div class="tip-note">✦ Lee el puente en voz alta sin abrir manuales: si suena a ti y responde a tu pregunta, tu lectura está hecha.</div>
+    <div class="page-meta">
+      <span>Plantilla 3 · Tirada de tres cartas con puente</span>
+      <span>Página 3 de 8</span>
+    </div>
+  </footer>
+</section>
+
+<!-- ==================== PLANTILLA 4 ==================== -->
+<section class="sheet">
+  <header class="sheet-header">
+    <div class="sheet-title">PLANTILLA 4 · DIARIO DE CARTA DEL DÍA</div>
+    <div class="sheet-subtitle">Saca una carta cada mañana, anota tu primera lectura y vuelve por la noche para completar la revisión sincera.</div>
+  </header>
+
+  <div class="sheet-body">
+    <div class="field-table">
+      <div class="field-label">Fecha</div>
+      <div class="field-space compact"></div>
+    </div>
+    <div class="field-table">
+      <div class="field-label">Carta del día</div>
+      <div class="field-space compact"></div>
+    </div>
+    <div class="field-table">
+      <div class="field-label">Observación principal — el titular de lo que ves en la imagen</div>
+      <div class="field-space medium"></div>
+    </div>
+    <div class="field-table">
+      <div class="field-label">Intuición del día — qué mensaje breve te dio la carta por la mañana</div>
+      <div class="field-space tall"></div>
+    </div>
+    <div class="field-table">
+      <div class="field-label">Revisión nocturna — ¿en qué se pareció (y en qué no) a tu día real?</div>
+      <div class="field-space tall"></div>
+    </div>
+  </div>
+
+  <footer class="sheet-footer">
+    <div class="tip-note">✦ Guarda todas las hojas ordenadas por fecha: al llegar al día 21, esta pila será la mejor prueba de tu soltura.</div>
+    <div class="page-meta">
+      <span>Plantilla 4 · Diario de carta del día</span>
+      <span>Página 4 de 8</span>
+    </div>
+  </footer>
+</section>
+
+<!-- ==================== PLANTILLA 5 ==================== -->
+<section class="sheet">
+  <header class="sheet-header">
+    <div class="sheet-title">PLANTILLA 5 · LISTA DE VERIFICACIÓN DE LA LECTURA (10 ÍTEMS)</div>
+    <div class="sheet-subtitle">Marca cada casilla solo si puedes responder «sí» con total sinceridad. Úsala también antes de leer a otros.</div>
+  </header>
+
+  <div class="sheet-body">
+    <ul class="checklist">
+      <li><span class="checkbox-box"></span><span><strong>1.</strong> Describí la escena de la carta antes de interpretarla.</span></li>
+      <li><span class="checkbox-box"></span><span><strong>2.</strong> Usé mi pregunta como brújula al ofrecer la historia.</span></li>
+      <li><span class="checkbox-box"></span><span><strong>3.</strong> Mi interpretación se apoya en algo que puedo señalar con el dedo.</span></li>
+      <li><span class="checkbox-box"></span><span><strong>4.</strong> Evité presentar la lectura como destino fijo o sentencia.</span></li>
+      <li><span class="checkbox-box"></span><span><strong>5.</strong> Puedo repetir mi lectura en voz alta sin consultar manuales.</span></li>
+      <li><span class="checkbox-box"></span><span><strong>6.</strong> Incluí al menos una conexión personal concreta con mi vida.</span></li>
+      <li><span class="checkbox-box"></span><span><strong>7.</strong> La lectura es práctica: dice algo que puedo usar esta semana.</span></li>
+      <li><span class="checkbox-box"></span><span><strong>8.</strong> Responde a la pregunta real, no a otra más cómoda.</span></li>
+      <li><span class="checkbox-box"></span><span><strong>9.</strong> Me dijo algo que no esperaba oír, o no confirmó todo lo que creía.</span></li>
+      <li><span class="checkbox-box"></span><span><strong>10.</strong> Termino la lectura con más claridad o calma que al empezar.</span></li>
+    </ul>
+
+    <div class="total-row">
+      <span>Total de casillas marcadas: <span class="blank-line"></span> / 10</span>
+      <span>Fecha: <span class="blank-line date"></span></span>
+    </div>
+  </div>
+
+  <footer class="sheet-footer">
+    <div class="tip-note">✦ Ocho o más casillas marcadas: lectura válida para ti (apunta a nueve o más si lees a otra persona). Menos de ocho: repítela despacio con la Plantilla 1 antes de cerrar.</div>
+    <div class="page-meta">
+      <span>Plantilla 5 · Lista de verificación</span>
+      <span>Página 5 de 8</span>
+    </div>
+  </footer>
+</section>
+
+<!-- ==================== PLANTILLA 6 ==================== -->
+<section class="sheet">
+  <header class="sheet-header">
+    <div class="sheet-title">PLANTILLA 6 · ENTRENAMIENTO ECO CRONOMETRADO</div>
+    <div class="sheet-subtitle">Cronómetro a la vista: E = 60 segundos solo observando (prohibido interpretar) · C = 60 segundos conectando · O = 90 segundos escribiendo tu historia.</div>
+  </header>
+
+  <div class="sheet-body">
+    <div class="field-table">
+      <div class="field-label">Carta de entrenamiento y fecha</div>
+      <div class="field-space compact"></div>
+    </div>
+    <div class="field-table">
+      <div class="field-label">E · Escanea (60 segundos — solo detalles visibles)</div>
+      <div class="field-space medium"></div>
+    </div>
+    <div class="field-table">
+      <div class="field-label">C · Conecta (60 segundos — emoción, palabra o recuerdo)</div>
+      <div class="field-space medium"></div>
+    </div>
+    <div class="field-table">
+      <div class="field-label">O · Ofrece (90 segundos — historia breve en primera persona)</div>
+      <div class="field-space tall"></div>
+    </div>
+    <div class="split-box">
+      <div class="split-header">
+        <span>¿Criterio de éxito cumplido?
+          <span class="inline-checks">
+            <span>Sí <span class="checkbox-box"></span></span>
+            <span>No <span class="checkbox-box"></span></span>
+          </span>
+        </span>
+        <span>¿Qué ajustaré mañana?</span>
+      </div>
+      <div class="field-space compact"></div>
+    </div>
+  </div>
+
+  <footer class="sheet-footer">
+    <div class="tip-note">✦ El reloj no es un examen: es tu escudo contra las dudas y el manual. Cuando suene el aviso, detén el lápiz.</div>
+    <div class="page-meta">
+      <span>Plantilla 6 · Entrenamiento ECO cronometrado</span>
+      <span>Página 6 de 8</span>
+    </div>
+  </footer>
+</section>
+
+<!-- ==================== PLANTILLA 7 ==================== -->
+<section class="sheet">
+  <header class="sheet-header">
+    <div class="sheet-title">PLANTILLA 7 · REGISTRO DE LECTURA PARA OTRA PERSONA</div>
+    <div class="sheet-subtitle">Pide siempre permiso expreso antes de leer y aplica la ética del capítulo 16 (presente, primera persona y cero profecías). Esta hoja es solo tu cuaderno privado de práctica.</div>
+  </header>
+
+  <div class="sheet-body">
+    <div class="field-table">
+      <div class="field-label">Persona y situación (con su permiso explícito)</div>
+      <div class="field-space compact"></div>
+    </div>
+    <div class="field-table">
+      <div class="field-label">Cartas extraídas y fecha</div>
+      <div class="field-space compact"></div>
+    </div>
+    <div class="field-table">
+      <div class="field-label">La lectura que ofrecí (en presente y sin sentencias)</div>
+      <div class="field-space tall"></div>
+    </div>
+    <div class="field-table">
+      <div class="field-label">Reacción y comentario de la persona</div>
+      <div class="field-space medium"></div>
+    </div>
+    <div class="field-table">
+      <div class="field-label">Qué aprendí como lector de esta sesión</div>
+      <div class="field-space medium"></div>
+    </div>
+  </div>
+
+  <footer class="sheet-footer">
+    <div class="tip-note">✦ La otra persona debe marcharse con una pregunta útil y nunca con una sentencia: si tu lectura cerró el diálogo, revisa el punto 4 de la Plantilla 5.</div>
+    <div class="page-meta">
+      <span>Plantilla 7 · Registro de lectura para otra persona</span>
+      <span>Página 7 de 8</span>
+    </div>
+  </footer>
+</section>
+
+<!-- ==================== PLANTILLA 8 ==================== -->
+<section class="sheet">
+  <header class="sheet-header">
+    <div class="sheet-title">PLANTILLA 8 · RASTREADOR DE LOS VEINTIÚN DÍAS</div>
+    <div class="sheet-subtitle">Marca tu criterio con ✓ (cumplido), ✗ (no cumplido) o ~ (parcial). Rellena la fila incluso si el día salió regular: sobre todo ese día.</div>
+  </header>
+
+  <div class="sheet-body">
+    <table class="tracker-table">
+      <thead>
+        <tr>
+          <th class="center" style="width: 10%;">Día</th>
+          <th style="width: 34%;">Carta</th>
+          <th class="center" style="width: 14%;">Criterio</th>
+          <th style="width: 42%;">Una palabra del día</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="center"><strong>1</strong></td><td></td><td></td><td></td></tr>
+        <tr><td class="center"><strong>2</strong></td><td></td><td></td><td></td></tr>
+        <tr><td class="center"><strong>3</strong></td><td></td><td></td><td></td></tr>
+        <tr><td class="center"><strong>4</strong></td><td></td><td></td><td></td></tr>
+        <tr><td class="center"><strong>5</strong></td><td></td><td></td><td></td></tr>
+        <tr><td class="center"><strong>6</strong></td><td></td><td></td><td></td></tr>
+        <tr><td class="center"><strong>7</strong></td><td></td><td></td><td></td></tr>
+        <tr><td class="center"><strong>8</strong></td><td></td><td></td><td></td></tr>
+        <tr><td class="center"><strong>9</strong></td><td></td><td></td><td></td></tr>
+        <tr><td class="center"><strong>10</strong></td><td></td><td></td><td></td></tr>
+        <tr><td class="center"><strong>11</strong></td><td></td><td></td><td></td></tr>
+        <tr><td class="center"><strong>12</strong></td><td></td><td></td><td></td></tr>
+        <tr><td class="center"><strong>13</strong></td><td></td><td></td><td></td></tr>
+        <tr><td class="center"><strong>14</strong></td><td></td><td></td><td></td></tr>
+        <tr><td class="center"><strong>15</strong></td><td></td><td></td><td></td></tr>
+        <tr><td class="center"><strong>16</strong></td><td></td><td></td><td></td></tr>
+        <tr><td class="center"><strong>17</strong></td><td></td><td></td><td></td></tr>
+        <tr><td class="center"><strong>18</strong></td><td></td><td></td><td></td></tr>
+        <tr><td class="center"><strong>19</strong></td><td></td><td></td><td></td></tr>
+        <tr><td class="center"><strong>20</strong></td><td></td><td></td><td></td></tr>
+        <tr><td class="center"><strong>21</strong></td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <footer class="sheet-footer">
+    <div class="tip-note">✦ Las filas en blanco también enseñan: muestran en qué días sueles abandonar, y ese patrón es lo primero que conviene cuidar.</div>
+    <div class="page-meta">
+      <span>Plantilla 8 · Rastreador de los veintiún días</span>
+      <span>Página 8 de 8</span>
+    </div>
+  </footer>
+</section>
+
+</body>
+</html>
