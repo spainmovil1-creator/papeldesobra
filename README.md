@@ -16,11 +16,11 @@ npm run dev
 npm run build   # genera out/
 ```
 
-El despliegue previsto es Cloudflare Pages conectado a este repo: cada
-cambio aprobado en la rama principal se publica solo. Antes de conectar
-el despliegue hay que incorporar al repo las carpetas `habitos/` y
-`tarot/` y el archivo `_redirects` de la web actual, o esas páginas
-desaparecerían de papeldesobra.com.
+Cloudflare Pages está conectado a este repo y la rama de producción es
+`main`: cada cambio aprobado en la rama principal se publica solo en
+papeldesobra.com. Las páginas `public/habitos/` y `public/tarot/` forman
+parte del repo y se sirven en papeldesobra.com/habitos y
+papeldesobra.com/tarot; no deben borrarse.
 
 ## Catálogo
 
