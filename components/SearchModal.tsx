@@ -81,7 +81,7 @@ export default function SearchModal({ isOpen, onClose, onSelectBook }: SearchMod
                         {book.title}
                       </h4>
                       <p className="font-sans text-xs text-[#77736D]">
-                        {book.authorNames.join(', ')} · {book.price.toFixed(2)} €
+                        {book.authorNames.join(', ')} · {book.categories.join(' · ')}
                       </p>
                     </div>
                   </div>

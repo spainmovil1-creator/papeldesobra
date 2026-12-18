@@ -68,9 +68,7 @@ export default function Novedades({ onSelectBook }: NovedadesProps) {
               </div>
 
               <div className="pt-6 mt-6 border-t border-[#DED7CC]/60 flex items-center justify-between">
-                <span className="font-serif text-lg font-medium text-[#20201E]">
-                  {book.price.toFixed(2)} €
-                </span>
+                <span className="font-sans text-xs text-[#77736D]">{book.format}</span>
                 <span className="font-sans text-xs uppercase tracking-wider text-[#713B40] font-medium group-hover:underline">
                   Ver Ficha &rarr;
                 </span>

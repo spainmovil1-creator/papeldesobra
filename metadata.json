@@ -1,6 +1,4 @@
 {
   "name": "Papel de Sobra - Editorial Independiente",
-  "description": "Editorial independiente. Publicamos libros que explican, cuestionan y acompañan. Obras con ideas propias para lectores exigentes.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "description": "Proyecto editorial independiente: libros claros, bien estructurados y pensados para el lector. Si un libro no merece tu tiempo, es papel de sobra."
 }

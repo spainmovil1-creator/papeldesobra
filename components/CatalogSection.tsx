@@ -13,7 +13,7 @@ export default function CatalogSection({ onSelectBook, initialSearchQuery = '', 
   const [selectedCategory, setSelectedCategory] = useState<string>('Todos');
   const [selectedAuthor, setSelectedAuthor] = useState<string>('Todos');
   const [searchQuery, setSearchQuery] = useState<string>(initialSearchQuery);
-  const [sortBy, setSortBy] = useState<'recent' | 'price-asc' | 'price-desc' | 'title'>('recent');
+  const [sortBy, setSortBy] = useState<'recent' | 'title'>('recent');
 
   const books = getStoredBooks();
   const authors = getStoredAuthors();
@@ -30,8 +30,6 @@ export default function CatalogSection({ onSelectBook, initialSearchQuery = '', 
 
     return matchesCategory && matchesAuthor && matchesSearch;
   }).sort((a, b) => {
-    if (sortBy === 'price-asc') return a.price - b.price;
-    if (sortBy === 'price-desc') return b.price - a.price;
     if (sortBy === 'title') return a.title.localeCompare(b.title);
     return 0;
   });
@@ -93,8 +91,6 @@ export default function CatalogSection({ onSelectBook, initialSearchQuery = '', 
                 className="w-full py-3 px-4 bg-[#FCFAF6] border border-[#DED7CC] text-[#20201E] font-sans text-sm focus:outline-none focus:border-[#713B40] cursor-pointer"
               >
                 <option value="recent">Novedades recientes</option>
-                <option value="price-asc">Precio: menor a mayor</option>
-                <option value="price-desc">Precio: mayor a menor</option>
                 <option value="title">Título (A-Z)</option>
               </select>
             </div>
@@ -185,9 +181,7 @@ export default function CatalogSection({ onSelectBook, initialSearchQuery = '', 
                 </div>
 
                 <div className="pt-4 mt-4 border-t border-[#DED7CC] flex items-center justify-between">
-                  <span className="font-serif text-lg font-medium text-[#20201E]">
-                    {book.price.toFixed(2)} €
-                  </span>
+                  <span className="font-sans text-xs text-[#77736D]">{book.format}</span>
                   <span className="font-sans text-[11px] uppercase tracking-wider text-[#713B40] font-medium group-hover:underline">
                     Ver ficha &rarr;
                   </span>

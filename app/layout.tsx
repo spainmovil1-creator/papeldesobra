@@ -3,10 +3,10 @@ import './globals.css';
 
 export const metadata: Metadata = {
   title: 'Papel de Sobra — Editorial Independiente',
-  description: 'Publicamos libros que explican, cuestionan y acompañan. Obras con ideas propias, escritas para lectores que buscan algo más que pasar páginas.',
+  description: 'Proyecto editorial independiente: libros claros y bien estructurados sobre sociedad, empresa, desarrollo personal, dinero e historia. Catálogo completo con compra en Amazon.',
   openGraph: {
     title: 'Papel de Sobra — Editorial Independiente',
-    description: 'Publicamos libros que explican, cuestionan y acompañan. Obras con ideas propias.',
+    description: 'Libros para entender el presente. Si un libro no merece tu tiempo, es papel de sobra.',
     type: 'website',
     locale: 'es_ES',
     url: 'https://papeldesobra.com',
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Papel de Sobra — Editorial Independiente',
-    description: 'Publicamos libros que explican, cuestionan y acompañan. Obras con ideas propias.',
+    description: 'Libros para entender el presente. Si un libro no merece tu tiempo, es papel de sobra.',
   },
 };
 
@@ -38,7 +38,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               "name": "Papel de Sobra",
               "url": "https://papeldesobra.com",
               "logo": "https://papeldesobra.com/logo.png",
-              "description": "Editorial independiente de ensayo, narrativa y pensamiento contemporáneo.",
+              "description": "Proyecto editorial independiente de libros de sociedad, empresa, desarrollo personal, dinero e historia.",
               "contactPoint": {
                 "@type": "ContactPoint",
                 "email": "contacto@papeldesobra.com",

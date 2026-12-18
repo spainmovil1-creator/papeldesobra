@@ -1,3 +1,9 @@
+// Catalogo real de Papel de Sobra. Fuente: web publicada papeldesobra.com
+// (paquete estatico verificado el 17-12-2026). Sin ISBN ni precios: no
+// estan verificados y no se inventan. Paginas solo donde la web actual
+// las publica. La gestion del catalogo se hace editando este archivo en
+// el repo, nunca desde el navegador del visitante.
+
 export interface Book {
   id: string;
   slug: string;
@@ -9,10 +15,10 @@ export interface Book {
   description: string;
   longDescription?: string;
   pages?: number;
-  format?: string;
+  // Opcionales y sin uso en el catalogo: no se publican sin verificar.
   isbn?: string;
-  price: number;
-  publicationDate?: string;
+  price?: number;
+  format?: string;
   coverImage: string;
   amazonUrl: string;
   featured?: boolean;
@@ -29,290 +35,184 @@ export interface Author {
 }
 
 export const INITIAL_AUTHORS: Author[] = [
-  {
-    id: 'ignacio-villanueva',
-    name: 'Ignacio Villanueva',
-    slug: 'ignacio-villanueva',
-    role: 'Autor y Ensayista'
-  },
-  {
-    id: 'jose-m-mestres',
-    name: 'José M. Mestres',
-    slug: 'jose-m-mestres',
-    role: 'Autor e Investigador'
-  },
-  {
-    id: 'teresa-s-usera',
-    name: 'Teresa S. Usera',
-    slug: 'teresa-s-usera',
-    role: 'Autora y Ensayista'
-  }
+  { id: 'jose-m-mestres', name: 'José M. Mestres', slug: 'jose-m-mestres', role: 'Autor' },
+  { id: 'ignacio-villanueva', name: 'Ignacio Villanueva', slug: 'ignacio-villanueva', role: 'Autor' },
+  { id: 'teresa-s-usera', name: 'Teresa S. Usera', slug: 'teresa-s-usera', role: 'Autora' },
 ];
 
 export const INITIAL_BOOKS: Book[] = [
   {
-    id: 'el-cierre-invisible',
-    slug: 'el-cierre-invisible',
+    id: 'el-cierre-invisible', slug: 'el-cierre-invisible',
     title: 'El cierre invisible',
-    subtitle: 'La transformación silenciosa de las democracias contemporáneas',
-    authorIds: ['ignacio-villanueva'],
-    authorNames: ['Ignacio Villanueva'],
-    categories: ['Ensayo', 'Política'],
-    description: 'Un análisis lúcido y urgente sobre los mecanismos invisibles que redefinen el poder y la convivencia en el siglo XXI.',
-    longDescription: 'Vivimos en sociedades que se proclaman infinitamente abiertas, pero cuyas estructuras de decisión se cierran cada vez más sobre sí mismas. Una obra imprescindible para comprender hacia dónde camina nuestra sociedad.',
-    pages: 288,
-    format: 'Rústica con solapas',
-    isbn: '978-84-94800-11-2',
-    price: 21.50,
-    publicationDate: '2025',
+    subtitle: 'Domina la comunicación no consciente para leer a las personas, influir en ellas y cerrar acuerdos difíciles sin perder tu autenticidad',
+    authorIds: ['ignacio-villanueva'], authorNames: ['Ignacio Villanueva'],
+    categories: ['Empresa y ventas'],
+    description: 'La mayoría de las ventas no se pierden por un mal producto. Se pierden en los minutos invisibles de la reunión.',
+    longDescription: 'La mayoría de las ventas no se pierden por un mal producto ni por un precio imposible. Se pierden en los minutos invisibles de la reunión: en un tono de voz que se vuelve defensivo, en una postura que se cierra, en una señal de duda que nadie quiso ver. El cierre invisible te enseña a trabajar en ese plano: a leer a las personas antes de hablar, a influir sin presionar y a cerrar acuerdos difíciles sin perder tu autenticidad ni tu reputación. Trece capítulos ordenados en el Método C.I.E.R.R.A., seis casos prácticos de cierre de principio a fin y un cuaderno de ejercicios con autoevaluación.',
+    pages: 263, format: 'ebook y tapa blanda',
     coverImage: '/images/el-cierre-invisible.png',
     amazonUrl: 'https://www.amazon.es/dp/B0HW2TN71W',
-    featured: true,
-    isNew: true
+    featured: true, isNew: true,
   },
   {
-    id: 'cuando-cambia-el-paisaje',
-    slug: 'cuando-cambia-el-paisaje',
+    id: 'cuando-cambia-el-paisaje', slug: 'cuando-cambia-el-paisaje',
     title: 'Cuando cambia el paisaje',
-    subtitle: 'Estrategia y resiliencia en tiempos de incertidumbre',
-    authorIds: ['ignacio-villanueva'],
-    authorNames: ['Ignacio Villanueva'],
-    categories: ['Ensayo', 'Economía'],
-    description: 'Reflexiones sobre cómo anticiparse a los cambios estructurales cuando las reglas del entorno económico y social se transforman.',
-    longDescription: 'Cuando las coordenadas tradicionales dejan de ser útiles, la capacidad de lectura del entorno se convierte en la única ventaja competitiva real.',
-    pages: 210,
-    format: 'Rústica',
-    isbn: '978-84-94800-20-1',
-    price: 19.00,
-    publicationDate: '2024',
+    subtitle: 'Las lecciones de Nelson Mandela para afrontar los cambios, recuperar el rumbo y avanzar sin perder tu identidad',
+    authorIds: ['ignacio-villanueva'], authorNames: ['Ignacio Villanueva'],
+    categories: ['Desarrollo personal'],
+    description: 'Hay lunes en los que despiertas y el suelo se ha movido: un despido, una reestructuración, un cambio que nadie eligió.',
+    longDescription: 'Cuando cambia el paisaje convierte la paradoja de Nelson Mandela en un método práctico para tu propio cambio. Como el camaleón, aprenderás a mudar de piel sin perder tu color de fondo a través de cinco mudas: Raíz, Mirada, Estrategia, Salto y Piel nueva. Incluye autoevaluación inicial, un plan completo de 30 días y plantillas listas para usar. No es un libro para leer tumbado: se lee con un bolígrafo en la mano.',
+    pages: 288, format: 'ebook y tapa blanda',
     coverImage: '/images/cuando-cambia-el-paisaje.jpg',
     amazonUrl: 'https://www.amazon.es/dp/B0HW2XQ53P',
-    isNew: true
+    isNew: true,
   },
   {
-    id: 'aqui-ya-no-vive-nadie',
-    slug: 'aqui-ya-no-vive-nadie',
+    id: 'aqui-ya-no-vive-nadie', slug: 'aqui-ya-no-vive-nadie',
     title: 'Aquí ya no vive nadie',
-    subtitle: 'Crónica de la transformación urbana y social',
-    authorIds: ['jose-m-mestres'],
-    authorNames: ['José M. Mestres'],
-    categories: ['Narrativa', 'Sociedad'],
-    description: 'Una mirada penetrante a la gentrificación, la pérdida de los barrios tradicionales y la mutación de las ciudades modernas.',
-    longDescription: 'Las ciudades ya no pertenecen a quienes las habitan, sino a los flujos financieros globales. Este libro documenta la pérdida silenciosa de la vida vecinal.',
-    pages: 245,
-    format: 'Rústica con solapas',
-    isbn: '978-84-94800-21-8',
-    price: 20.00,
-    publicationDate: '2024',
+    subtitle: 'La ciudad se llena de turistas mientras sus vecinos desaparecen',
+    authorIds: ['jose-m-mestres'], authorNames: ['José M. Mestres'],
+    categories: ['Sociedad y actualidad'],
+    description: 'Pisos turísticos, cajas de llaves en cada portal y barrios que se quedan sin vecinos.',
+    longDescription: 'Los alquileres turísticos están llenando las ciudades españolas mientras los vecinos de toda la vida desaparecen. Aquí ya no vive nadie recorre esa transformación calle a calle: las maletas que ruedan de madrugada, las cajas de llaves en los portales, los barrios que cambian de piel temporada tras temporada y la pregunta que queda flotando en cada escalera: ¿de quién es la ciudad?',
+    format: 'ebook y tapa blanda',
     coverImage: '/images/aqui-ya-no-vive-nadie.jpg',
-    amazonUrl: 'https://www.amazon.es/dp/B0HRZLXM59'
+    amazonUrl: 'https://www.amazon.es/dp/B0HRZLXM59',
   },
   {
-    id: 'te-prometieron-un-futuro',
-    slug: 'te-prometieron-un-futuro',
+    id: 'te-prometieron-un-futuro', slug: 'te-prometieron-un-futuro',
     title: 'Te prometieron un futuro. Te ha tocado otro.',
-    subtitle: 'Radiografía de una generación defraudada',
-    authorIds: ['jose-m-mestres'],
-    authorNames: ['José M. Mestres'],
-    categories: ['Ensayo', 'Sociedad'],
-    description: 'Un diagnóstico sin concesiones sobre las promesas incumplidas del ascensor social y la precariedad estructural.',
-    longDescription: 'A la generación mejor preparada de la historia se le asignó un guion de promesas que el sistema no podía cumplir. Una radiografía lúcida y necesaria.',
-    pages: 230,
-    format: 'Rústica',
-    isbn: '978-84-94800-22-5',
-    price: 18.50,
-    publicationDate: '2024',
+    subtitle: 'Inteligencia artificial, trabajo, dinero y vida real: cómo construir tu camino en un mundo que ha cambiado las reglas',
+    authorIds: ['jose-m-mestres'], authorNames: ['José M. Mestres'],
+    categories: ['Sociedad y actualidad', 'Desarrollo personal'],
+    description: 'Estudiaste, trabajaste, hiciste lo que te dijeron. Y el futuro que te prometieron no llegó.',
+    longDescription: 'Te prometieron un futuro: estudiar, encontrar un trabajo estable, comprar una casa. Te ha tocado otro: inteligencia artificial que reescribe los oficios, empleos que se vuelven precarios y un dinero que ya no rinde como antes. Este libro mira ese cambio de reglas de frente y se pregunta cómo construir estabilidad y un camino propio cuando el mapa que te dieron ya no sirve.',
+    pages: 107, format: 'ebook y tapa blanda',
+    // Portada pendiente de subir al repo (binario): ver ESTADO.md.
     coverImage: '/images/te-prometieron-un-futuro.png',
-    amazonUrl: 'https://www.amazon.es/dp/B0HR26WDXD'
+    amazonUrl: 'https://www.amazon.es/dp/B0HR26WDXD',
   },
   {
-    id: 'cuaderno-de-psicologia-financiera',
-    slug: 'cuaderno-de-psicologia-financiera',
+    id: 'cuaderno-de-psicologia-financiera', slug: 'cuaderno-de-psicologia-financiera',
     title: 'Cuaderno de psicología financiera',
-    subtitle: 'Cómo nos relacionamos con el dinero y el riesgo',
-    authorIds: ['ignacio-villanueva'],
-    authorNames: ['Ignacio Villanueva'],
-    categories: ['Ensayo', 'Economía'],
-    description: 'El éxito financiero depende menos de las matemáticas y más del comportamiento humano y el autocontrol.',
-    longDescription: 'Las decisiones económicas están atravesadas por sesgos psicológicos, miedos y expectativas inconscientes. Este cuaderno ofrece claves prácticas para entender nuestra relación con el dinero.',
-    pages: 180,
-    format: 'Rústica',
-    isbn: '978-84-94800-23-2',
-    price: 17.50,
-    publicationDate: '2023',
+    subtitle: 'Reprograma tu mentalidad económica sin experiencia, con test y diagnósticos impresos',
+    authorIds: ['ignacio-villanueva'], authorNames: ['Ignacio Villanueva'],
+    categories: ['Dinero', 'Desarrollo personal'],
+    description: 'El dinero no es el problema. Es tu relación con él.',
+    longDescription: 'Sabes que conviene gastar menos de lo que ingresas. Sabes que la tarjeta hay que liquidarla cuanto antes. Y aun así, a final de mes, la historia se repite. Este cuaderno trabaja la parte invisible: los guiones heredados, la mentalidad de escasez y los impulsos que deciden por ti cuando estás cansado. Sin teoría complicada y sin experiencia previa: test, diagnósticos y ejercicios impresos para rellenar a mano, página a página.',
+    pages: 142, format: 'ebook y tapa blanda',
     coverImage: '/images/cuaderno-de-psicologia-financiera.jpg',
-    amazonUrl: 'https://www.amazon.es/dp/B0HV5BG822'
+    amazonUrl: 'https://www.amazon.es/dp/B0HV5BG822',
   },
   {
-    id: 'curiosidades-que-explican-el-mundo',
-    slug: 'curiosidades-que-explican-el-mundo',
+    id: 'curiosidades-que-explican-el-mundo', slug: 'curiosidades-que-explican-el-mundo',
     title: 'Curiosidades que explican el mundo',
-    subtitle: 'Pequeñas historias de grandes cambios históricos',
-    authorIds: ['jose-m-mestres'],
-    authorNames: ['José M. Mestres'],
-    categories: ['Historia', 'Divulgación'],
-    description: 'Un recorrido ameno y riguroso por anécdotas históricas que moldearon la civilización actual de formas insospechadas.',
-    longDescription: 'Detrás de los grandes acontecimientos siempre hay detalles cotidianos y decisiones casuales que cambiaron el curso de la historia.',
-    pages: 260,
-    format: 'Rústica con solapas',
-    isbn: '978-84-94800-24-9',
-    price: 19.50,
-    publicationDate: '2023',
+    subtitle: 'Más de 400 datos para entender por qué vivimos exactamente como vivimos',
+    authorIds: ['jose-m-mestres'], authorNames: ['José M. Mestres'],
+    categories: ['Curiosidades'],
+    description: 'Casi nada de lo que haces es natural: alguien lo decidió un día.',
+    longDescription: 'En muchos ascensores el botón de cerrar puerta está desconectado: te lo dejaron para darte sensación de control. Como ese botón es casi todo lo cotidiano: el horario, el carrito de la compra, el anillo en el dedo o el «salud» al estornudar. Alguien lo decidió un día. Curiosidades que explican el mundo reúne 420 datos con moraleja en 14 capítulos para entender por qué vivimos exactamente como vivimos.',
+    pages: 142, format: 'ebook y tapa blanda',
     coverImage: '/images/curiosidades-que-explican-el-mundo.jpeg',
-    amazonUrl: 'https://www.amazon.es/dp/B0HRVL69ZX'
+    amazonUrl: 'https://www.amazon.es/dp/B0HRVL69ZX',
   },
   {
-    id: 'las-tres-espanas',
-    slug: 'las-tres-espanas',
+    id: 'las-tres-espanias', slug: 'las-tres-espanias',
     title: 'Las tres Españas',
-    subtitle: 'Claves históricas de una identidad compleja',
-    authorIds: ['jose-m-mestres'],
-    authorNames: ['José M. Mestres'],
-    categories: ['Historia', 'Ensayo'],
-    description: 'Una reflexión profunda sobre las corrientes políticas, culturales y sociales que han vertebrado la historia moderna de España.',
-    longDescription: 'Comprender las tensiones del presente exige revisar las fracturas y continuidades de nuestra historia colectiva con rigor analítico.',
-    pages: 310,
-    format: 'Rústica',
-    isbn: '978-84-94800-25-6',
-    price: 22.00,
-    publicationDate: '2023',
+    subtitle: 'Boomers, millennials y Generación Z llevan medio siglo repartiéndose la vivienda, las herencias y las pensiones',
+    authorIds: ['jose-m-mestres'], authorNames: ['José M. Mestres'],
+    categories: ['Sociedad y actualidad'],
+    description: 'Tres generaciones, un mismo país y una vivienda que no alcanza para todas.',
+    longDescription: 'Boomers, millennials y Generación Z llevan medio siglo repartiéndose la vivienda, las herencias y las pensiones en España. Las tres Españas mira ese reparto generacional de frente: quién compró, quién espera heredar y quién llega cuando ya no queda sitio.',
+    format: 'ebook y tapa blanda',
     coverImage: '/images/las-tres-espanas.jpeg',
-    amazonUrl: 'https://www.amazon.es/dp/B0HR2273D7'
+    amazonUrl: 'https://www.amazon.es/dp/B0HR2273D7',
   },
   {
-    id: 'cobro-cuando-me-pagan',
-    slug: 'cobro-cuando-me-pagan',
+    id: 'cobro-cuando-me-pagan', slug: 'cobro-cuando-me-pagan',
     title: 'Cobro cuando me pagan',
-    subtitle: 'Gestión de tesorería para autónomos y pymes',
-    authorIds: ['jose-m-mestres'],
-    authorNames: ['José M. Mestres'],
-    categories: ['Economía', 'Empresa'],
-    description: 'Guía práctica y realista para proteger la liquidez y evitar los abusos en los plazos de cobro empresariales.',
-    longDescription: 'La falta de liquidez es la principal causa de mortalidad en pequeños negocios. Este libro ofrece herramientas legales y de negociación eficaces.',
-    pages: 160,
-    format: 'Rústica',
-    isbn: '978-84-94800-26-3',
-    price: 16.00,
-    publicationDate: '2022',
+    subtitle: 'La espera del dinero: los autónomos de España, contados desde dentro (Tomo I)',
+    authorIds: ['jose-m-mestres'], authorNames: ['José M. Mestres'],
+    categories: ['Empresa y ventas'],
+    description: 'Trabajas hoy, facturas hoy y cobras cuando te pagan. Si te pagan.',
+    longDescription: 'Primer tomo de la serie sobre los autónomos de España contados desde dentro: la espera del dinero, las facturas que duermen en cajones ajenos y lo que significa cobrar cuando te pagan.',
+    format: 'ebook y tapa blanda',
     coverImage: '/images/cobro-cuando-me-pagan.jpg',
-    amazonUrl: 'https://www.amazon.es/dp/B0HSP83F38'
+    amazonUrl: 'https://www.amazon.es/dp/B0HSP83F38',
   },
   {
-    id: 'cobro-como-me-pagan',
-    slug: 'cobro-como-me-pagan',
+    id: 'cobro-como-me-pagan', slug: 'cobro-como-me-pagan',
     title: 'Cobro como me pagan',
-    subtitle: 'Estrategias avanzadas de cobro y negociación comercial',
-    authorIds: ['jose-m-mestres'],
-    authorNames: ['José M. Mestres'],
-    categories: ['Economía', 'Empresa'],
-    description: 'Segunda parte de la guía de tesorería, enfocada en optimizar flujos de caja y condiciones de cobro B2B.',
-    longDescription: 'Estrategias avanzadas para asegurar la salud financiera de autónomos y pymes en entornos comerciales complejos.',
-    pages: 175,
-    format: 'Rústica',
-    isbn: '978-84-94800-27-0',
-    price: 16.50,
-    publicationDate: '2022',
+    subtitle: 'El instante del cobro: los autónomos de España, contados desde dentro (Tomo II)',
+    authorIds: ['jose-m-mestres'], authorNames: ['José M. Mestres'],
+    categories: ['Empresa y ventas'],
+    description: 'El instante del cobro también tiene sus reglas, y no las pones tú.',
+    longDescription: 'Segundo tomo de la serie sobre los autónomos de España contados desde dentro: el instante del cobro, cómo te pagan, cuánto te pagan y lo que queda después de que el dinero por fin llega.',
+    format: 'ebook y tapa blanda',
     coverImage: '/images/cobro-como-me-pagan.jpg',
-    amazonUrl: 'https://www.amazon.es/dp/B0HSPVZQ65'
+    amazonUrl: 'https://www.amazon.es/dp/B0HSPVZQ65',
   },
   {
-    id: 'guia-de-viaje-historico-inquisicion',
-    slug: 'guia-de-viaje-historico-inquisicion',
+    id: 'guia-de-viaje-historico-la-inquisicion-en-espania', slug: 'guia-de-viaje-historico-la-inquisicion-en-espania',
     title: 'Guía de viaje histórico: la Inquisición en España',
-    subtitle: 'Rutas, mitos y realidades por los escenarios del tribunal',
-    authorIds: ['jose-m-mestres'],
-    authorNames: ['José M. Mestres'],
-    categories: ['Historia', 'Divulgación'],
-    description: 'Un itinerario fascinante a través de los enclaves, procesos y mitos que rodearon a la Inquisición española.',
-    longDescription: 'Una guía rigurosa que combina el ensayo histórico con propuestas de viaje cultural por las ciudades con mayor huella inquisitorial.',
-    pages: 290,
-    format: 'Rústica con solapas e ilustraciones',
-    isbn: '978-84-94800-28-7',
-    price: 21.00,
-    publicationDate: '2022',
+    subtitle: 'Recorre los escenarios del Santo Oficio: 15 rutas a pie por 10 ciudades españolas',
+    authorIds: ['jose-m-mestres'], authorNames: ['José M. Mestres'],
+    categories: ['Historia y viajes'],
+    description: 'Quince rutas a pie por los escenarios del Santo Oficio en diez ciudades españolas.',
+    longDescription: 'Una guía de viaje histórico para recorrer los escenarios del Santo Oficio en España: 15 rutas a pie por 10 ciudades, con itinerarios de visita con mapas, coordenadas y fichas prácticas, y casos reales documentados en cada destino.',
+    format: 'ebook y tapa blanda',
     coverImage: '/images/guia-de-viaje-historico-inquisicion.jpg',
-    amazonUrl: 'https://www.amazon.es/dp/B0H7X247TC'
+    amazonUrl: 'https://www.amazon.es/dp/B0H7X247TC',
   },
   {
-    id: 'el-tarot-no-muerde',
-    slug: 'el-tarot-no-muerde',
+    id: 'el-tarot-no-muerde', slug: 'el-tarot-no-muerde',
     title: 'El tarot no muerde',
-    subtitle: 'Una mirada lúcida y contemporánea al simbolismo arcano',
-    authorIds: ['teresa-s-usera'],
-    authorNames: ['Teresa S. Usera'],
-    categories: ['Ensayo', 'Pensamiento'],
-    description: 'Despojando al tarot de supersticiones y dogmas, este libro lo aborda como una herramienta de autoconocimiento y arquetipos visuales.',
-    longDescription: 'Lejos de la ouija y el ocultismo de pacotilla, el tarot es un repertorio extraordinario de la psicología humana y el imaginario colectivo.',
-    pages: 200,
-    format: 'Rústica',
-    isbn: '978-84-94800-29-4',
-    price: 18.00,
-    publicationDate: '2021',
+    subtitle: 'Aprende a leer las cartas sin miedo, sin memorizar significados y con tu propia intuición',
+    authorIds: ['teresa-s-usera'], authorNames: ['Teresa S. Usera'],
+    categories: ['Guías prácticas'],
+    description: 'Leer el tarot sin miedo y sin memorizar significados: con tu propia intuición.',
+    longDescription: 'El tarot no muerde es una guía para aprender a leer las cartas sin miedo, sin memorizar significados y con tu propia intuición, paso a paso y sin solemnidad.',
+    format: 'ebook y tapa blanda',
     coverImage: '/images/el-tarot-no-muerde.jpg',
-    amazonUrl: 'https://www.amazon.es/dp/B0HV9XW6VN'
+    amazonUrl: 'https://www.amazon.es/dp/B0HV9XW6VN',
   },
   {
-    id: 'el-sillon-de-la-calma',
-    slug: 'el-sillon-de-la-calma',
+    id: 'el-sillon-de-la-calma', slug: 'el-sillon-de-la-calma',
     title: 'El sillón de la calma',
-    subtitle: 'Ejercicios de resistencia contra la prisa cotidiana',
-    authorIds: ['ignacio-villanueva'],
-    authorNames: ['Ignacio Villanueva'],
-    categories: ['Ensayo', 'Sociedad'],
-    description: 'Breves ensayos sobre la necesidad urgente de desacelerar, recuperar la atención y habitar el presente sin culpa.',
-    longDescription: 'En un mundo que premia el agotamiento como medalla de honor, este libro reivindica el derecho soberano a la pausa y al sosiego reflexivo.',
-    pages: 195,
-    format: 'Rústica con solapas',
-    isbn: '978-84-94800-30-0',
-    price: 17.00,
-    publicationDate: '2021',
-    coverImage: '/images/el-sillon-de-la-calma.png',
-    amazonUrl: 'https://www.amazon.es/dp/B0HTFH3XDL'
-  }
+    subtitle: '30 días para calmar la mente, aliviar la tensión y recuperar el bienestar sin posturas difíciles',
+    authorIds: ['ignacio-villanueva'], authorNames: ['Ignacio Villanueva'],
+    categories: ['Desarrollo personal'],
+    description: 'Treinta días para calmar la mente sin posturas difíciles, desde el sillón.',
+    longDescription: 'El sillón de la calma propone 30 días para calmar la mente, aliviar la tensión y recuperar el bienestar sin posturas difíciles. Pensado para personas mayores y para quienes las acompañan.',
+    format: 'ebook y tapa blanda',
+    // Portada pendiente de subir al repo (binario): la actual
+    // el-sillon-de-la-calma.png es una copia de la de El cierre invisible.
+    coverImage: '/images/El%20sill%C3%B3n%20de%20la%20calmasimplechatgpt.jpg',
+    amazonUrl: 'https://www.amazon.es/dp/B0HTFH3XDL',
+  },
 ];
 
-export const ALL_CATEGORIES = ['Todos', 'Ensayo', 'Narrativa', 'Historia', 'Economía', 'Sociedad', 'Divulgación', 'Pensamiento'];
+export const ALL_CATEGORIES = [
+  'Todos',
+  'Sociedad y actualidad',
+  'Empresa y ventas',
+  'Desarrollo personal',
+  'Dinero',
+  'Curiosidades',
+  'Historia y viajes',
+  'Guías prácticas',
+];
 
+// Sin almacenamiento en el navegador: el catalogo vive en este archivo.
 export function getStoredBooks(): Book[] {
-  if (typeof window === 'undefined') return INITIAL_BOOKS;
-  try {
-    localStorage.removeItem('papel_de_sobra_books');
-  } catch (e) {
-    console.error(e);
-  }
   return INITIAL_BOOKS;
 }
 
-export function saveStoredBooks(books: Book[]) {
-  if (typeof window === 'undefined') return;
-  try {
-    localStorage.setItem('papel_de_sobra_books', JSON.stringify(books));
-  } catch (e) {
-    console.error(e);
-  }
-}
-
 export function getStoredAuthors(): Author[] {
-  if (typeof window === 'undefined') return INITIAL_AUTHORS;
-  try {
-    const saved = localStorage.getItem('papel_de_sobra_authors');
-    if (saved) {
-      const parsed = JSON.parse(saved);
-      if (Array.isArray(parsed) && parsed.length > 0) {
-        return parsed;
-      }
-    }
-  } catch (e) {
-    console.error(e);
-  }
   return INITIAL_AUTHORS;
 }
 
-export function saveStoredAuthors(authors: Author[]) {
-  if (typeof window === 'undefined') return;
-  try {
-    localStorage.setItem('papel_de_sobra_authors', JSON.stringify(authors));
-  } catch (e) {
-    console.error(e);
-  }
-}
+// Compatibilidad con el antiguo AdminModal (ya no se usa en la web):
+// guardar desde el navegador no publica nada, asi que no hace nada.
+export function saveStoredBooks(_books: Book[]): void {}
+export function saveStoredAuthors(_authors: Author[]): void {}
