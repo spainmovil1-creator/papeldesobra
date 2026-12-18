@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: 'Papel de Sobra — Editorial Independiente',
   description: 'Proyecto editorial independiente: libros claros y bien estructurados sobre sociedad, empresa, desarrollo personal, dinero e historia. Catálogo completo con compra en Amazon.',
   alternates: { canonical: 'https://papeldesobra.com/' },
+  icons: { icon: '/images/logo-papel-de-sobra.jpeg', apple: '/images/logo-papel-de-sobra.jpeg' },
   openGraph: {
     title: 'Papel de Sobra — Editorial Independiente',
     description: 'Libros para entender el presente. Si un libro no merece tu tiempo, es papel de sobra.',
@@ -13,11 +14,13 @@ export const metadata: Metadata = {
     locale: 'es_ES',
     url: 'https://papeldesobra.com/',
     siteName: 'Papel de Sobra',
+    images: [{ url: '/images/logo-papel-de-sobra.jpeg', alt: 'Papel de Sobra — Libros para entender el presente' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Papel de Sobra — Editorial Independiente',
     description: 'Libros para entender el presente. Si un libro no merece tu tiempo, es papel de sobra.',
+    images: ['/images/logo-papel-de-sobra.jpeg'],
   },
 };
 
