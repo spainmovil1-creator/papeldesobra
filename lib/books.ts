@@ -38,9 +38,38 @@ export const INITIAL_AUTHORS: Author[] = [
   { id: 'jose-m-mestres', name: 'José M. Mestres', slug: 'jose-m-mestres', role: 'Autor' },
   { id: 'ignacio-villanueva', name: 'Ignacio Villanueva', slug: 'ignacio-villanueva', role: 'Autor' },
   { id: 'teresa-s-usera', name: 'Teresa S. Usera', slug: 'teresa-s-usera', role: 'Autora' },
+  { id: 't-s-usera', name: 'T. S. Usera', slug: 't-s-usera', role: 'Autora' },
 ];
 
 export const INITIAL_BOOKS: Book[] = [
+  {
+    id: 'vete-a-freir-esparragos', slug: 'vete-a-freir-esparragos',
+    title: 'Vete a freír espárragos (con copia a Dirección)',
+    subtitle: 'Manual de defensa personal corporativa para decir «no» con una sonrisa, esquivar marrones ajenos y salir a tu hora sin pisar Recursos Humanos',
+    authorIds: ['jose-m-mestres'], authorNames: ['José M. Mestres'],
+    categories: ['Humor', 'Empresa y ventas'],
+    description: 'Guiones literales, palabra por palabra, para decir «no» en la oficina con una sonrisa y salir a tu hora.',
+    longDescription: 'Esto no es un libro de autoayuda para que respires hondo y perdones a tu jefe. Es un manual de defensa personal corporativa: guiones literales, palabra por palabra, para decir «no» con una prosa tan impecablemente educada que la otra persona no sepa si darte las gracias o pedirte perdón, mientras tú te vas a casa a tu hora. Emboscadas de pasillo, reuniones zombi, correos de viernes a las 17:58 con el jefe en copia y la liga mayor del «aquí somos una familia»: cada situación viene con el cebo que te van a soltar, la respuesta exacta que puedes dar, por qué funciona y la regla para que no te vuelva a pasar.',
+    pages: 188, format: 'ebook y tapa blanda',
+    // Portada pendiente de subir al repo (binario): public/images/vete-a-freir-esparragos.jpg
+    coverImage: '/images/vete-a-freir-esparragos.jpg',
+    amazonUrl: 'https://www.amazon.es/dp/B0HX45ZFFS',
+    isNew: true,
+  },
+  {
+    id: 'no-me-he-vuelto-borde', slug: 'no-me-he-vuelto-borde',
+    title: 'No me he vuelto borde: antes era gratis',
+    subtitle: 'Una novela sobre la carga mental, el pasillo de congelados y el placer de caer mal',
+    authorIds: ['t-s-usera'], authorNames: ['T. S. Usera'],
+    categories: ['Ficción', 'Humor'],
+    description: 'Marta no se ha vuelto borde. Ha dejado de ser gratis.',
+    longDescription: 'Jueves, 19:20. Marta, 42 años, llora en silencio frente al pasillo de congelados con una bolsa de guisantes en la frente. No quedan croquetas sin gluten. Y ese es solo el último plato que lleva meses sosteniendo en el aire. En casa es la memoria, la agenda y el servicio técnico. En la oficina, la que absorbe los informes ajenos. Con su madre, la diplomática. En el grupo de WhatsApp de 3ºB, la que siempre puede. Hasta que un día decide soltar las manos. Una comedia sobre la carga mental y sobre lo que pasa cuando la que lo sostiene todo empieza a decir que no.',
+    pages: 166, format: 'ebook y tapa blanda',
+    // Portada pendiente de subir al repo (binario): public/images/no-me-he-vuelto-borde.jpg
+    coverImage: '/images/no-me-he-vuelto-borde.jpg',
+    amazonUrl: 'https://www.amazon.es/dp/B0HX48HYCM',
+    isNew: true,
+  },
   {
     id: 'el-cierre-invisible', slug: 'el-cierre-invisible',
     title: 'El cierre invisible',
@@ -201,6 +230,8 @@ export const ALL_CATEGORIES = [
   'Curiosidades',
   'Historia y viajes',
   'Guías prácticas',
+  'Humor',
+  'Ficción',
 ];
 
 // Sin almacenamiento en el navegador: el catalogo vive en este archivo.
