@@ -119,7 +119,7 @@ export const INITIAL_BOOKS: Book[] = [
     pages: 107, format: 'ebook y tapa blanda',
     // Portada pendiente de subir al repo (binario): ver ESTADO.md.
     coverImage: '/images/te-prometieron-un-futuro.png',
-    amazonUrl: 'https://www.amazon.es/dp/B0HR26WDXD',
+    amazonUrl: 'https://www.amazon.es/dp/B0HR26WDXD?maas=maas_adg_812D1269C0D37953A1B34F51BDF5AE61_afap_abs&ref_=aa_maas&tag=maas',
   },
   {
     id: 'cuaderno-de-psicologia-financiera', slug: 'cuaderno-de-psicologia-financiera',
