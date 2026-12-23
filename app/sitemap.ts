@@ -16,5 +16,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/tarot/`, changeFrequency: 'monthly', priority: 0.5 },
     { url: `${SITE_URL}/habitos/`, changeFrequency: 'monthly', priority: 0.5 },
     { url: `${SITE_URL}/bateria/`, changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${SITE_URL}/metodo/`, changeFrequency: 'monthly', priority: 0.5 },
   ];
 }
