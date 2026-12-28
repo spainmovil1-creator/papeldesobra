@@ -1,6 +1,6 @@
 // Lecturas: capitulos ineditos y escenas nuevas que la web regala sin
 // registro. Cada pieza enlaza con su libro; el libro aparece despues del
-// remate, nunca antes. Sin datos inventados.
+// remate, nunca antes. Sin datos inventados. Orden: la mas reciente primero.
 
 export interface Lectura {
   slug: string;
@@ -14,6 +14,28 @@ export interface Lectura {
 }
 
 export const LECTURAS: Lectura[] = [
+  {
+    slug: 'la-ronda-de-las-once',
+    title: 'La ronda de las once',
+    kicker: 'Escena inédita',
+    bookSlug: 'aqui-ya-no-vive-nadie',
+    bookTitle: 'Aquí ya no vive nadie',
+    authorName: 'José M. Mestres',
+    amazonUrl: 'https://www.amazon.es/dp/B0HRZLXM59',
+    description:
+      'Veinticinco llaves en una caja, veinticinco pisos y seis que no existen para el Gobierno. Una escena inédita de Curro, el hombre de las cajas de llaves de Aquí ya no vive nadie.',
+  },
+  {
+    slug: 'el-acta-que-no-firme',
+    title: 'El acta que no firmé',
+    kicker: 'Escena inédita',
+    bookSlug: 'vete-a-freir-esparragos',
+    bookTitle: 'Vete a freír espárragos (con copia a Dirección)',
+    authorName: 'José M. Mestres',
+    amazonUrl: 'https://www.amazon.es/dp/B0HX45ZFFS',
+    description:
+      'Tu jefe no quiere tu opinión: quiere tu firma debajo de la suya. Una escena inédita de oficina de Vete a freír espárragos (con copia a Dirección).',
+  },
   {
     slug: 'el-domingo-que-me-sente-a-la-mesa',
     title: 'El domingo que me senté a la mesa',
