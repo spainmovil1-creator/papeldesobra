@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { INITIAL_BOOKS } from '@/lib/books';
+import { LECTURAS } from '@/lib/lecturas';
 
 export const dynamic = 'force-static';
 
@@ -12,6 +13,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${SITE_URL}/libros/${book.slug}/`,
       changeFrequency: 'monthly' as const,
       priority: 0.8,
+    })),
+    { url: `${SITE_URL}/lecturas/`, changeFrequency: 'weekly', priority: 0.9 },
+    ...LECTURAS.map((lectura) => ({
+      url: `${SITE_URL}/lecturas/${lectura.slug}/`,
+      changeFrequency: 'monthly' as const,
+      priority: 0.9,
     })),
     { url: `${SITE_URL}/tarot/`, changeFrequency: 'monthly', priority: 0.5 },
     { url: `${SITE_URL}/habitos/`, changeFrequency: 'monthly', priority: 0.5 },

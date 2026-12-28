@@ -84,6 +84,12 @@ export default function Navbar({ activeSection, setActiveSection, onOpenSearch }
               </button>
             );
           })}
+          <a
+            href="/lecturas/"
+            className="text-sm tracking-wide transition-all relative py-1 font-sans text-[#20201E]/80 hover:text-[#713B40]"
+          >
+            Lecturas
+          </a>
         </nav>
 
         {/* Actions */}
@@ -125,6 +131,12 @@ export default function Navbar({ activeSection, setActiveSection, onOpenSearch }
                 {item.label}
               </button>
             ))}
+            <a
+              href="/lecturas/"
+              className="text-left text-lg font-serif py-2 border-b border-[#DED7CC]/40 transition-colors text-[#20201E]"
+            >
+              Lecturas
+            </a>
           </nav>
         </div>
       )}

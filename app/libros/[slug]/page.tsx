@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { INITIAL_BOOKS } from '@/lib/books';
+import { LECTURAS } from '@/lib/lecturas';
 
 const SITE_URL = 'https://papeldesobra.com';
 
@@ -62,6 +63,7 @@ export default async function BookPage({
   if (!book) notFound();
 
   const url = `${SITE_URL}/libros/${book.slug}/`;
+  const lectura = LECTURAS.find((l) => l.bookSlug === book.slug);
   const related = INITIAL_BOOKS.filter(
     (other) =>
       other.slug !== book.slug &&
@@ -97,6 +99,7 @@ export default async function BookPage({
             Papel de Sobra
           </Link>
           <nav className="flex items-center gap-6 text-xs uppercase tracking-wider">
+            <Link href="/lecturas/" className="hover:text-[#713B40] transition-colors">Lecturas</Link>
             <Link href="/#catalogo" className="hover:text-[#713B40] transition-colors">Catálogo</Link>
             <Link href="/#editorial" className="hover:text-[#713B40] transition-colors">La editorial</Link>
             <Link href="/#contacto" className="hover:text-[#713B40] transition-colors">Contacto</Link>
@@ -175,6 +178,24 @@ export default async function BookPage({
                   Comprar en Amazon
                 </a>
               </div>
+
+              {lectura && (
+                <div className="bg-[#FCFAF6] border border-[#DED7CC] p-6 mt-2">
+                  <span className="text-xs uppercase tracking-widest text-[#713B40] block mb-2">
+                    {lectura.kicker}
+                  </span>
+                  <p className="font-serif text-2xl mb-2">{lectura.title}</p>
+                  <p className="text-sm text-[#77736D] leading-relaxed mb-4">
+                    Una escena nueva, completa, para leer aquí mismo antes de decidir nada.
+                  </p>
+                  <Link
+                    href={`/lecturas/${lectura.slug}/`}
+                    className="text-[11px] uppercase tracking-wider text-[#713B40] font-medium hover:underline"
+                  >
+                    Leer ahora &rarr;
+                  </Link>
+                </div>
+              )}
             </div>
           </div>
 
