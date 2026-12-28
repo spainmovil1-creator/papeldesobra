@@ -43,6 +43,34 @@ export const INITIAL_AUTHORS: Author[] = [
 
 export const INITIAL_BOOKS: Book[] = [
   {
+    id: 'cartomancia-baraja-espanola', slug: 'cartomancia-baraja-espanola',
+    title: 'Cartomancia con la Baraja Española',
+    subtitle: 'Método completo de cartomancia: 48 cartas, cerca de 200 combinaciones, 15 tiradas y ejercicios prácticos',
+    authorIds: ['teresa-s-usera'], authorNames: ['Teresa S. Usera'],
+    categories: ['Guías prácticas'],
+    description: 'Aprende a leer la baraja española desde cero: las 48 cartas, cerca de 200 combinaciones y 15 tiradas paso a paso.',
+    longDescription: 'Método completo de cartomancia con la baraja española de 48 cartas: historia y método, el significado de cada carta, cerca de 200 combinaciones, 15 tiradas explicadas paso a paso, tiempos y respuesta de sí o no, resolución de problemas, ejercicios prácticos y plantillas para llevar tu diario de lecturas. Para aprender desde cero, sin memorizar a ciegas.',
+    pages: 278, format: 'ebook y tapa blanda',
+    // Portada pendiente de subir al repo (binario): public/images/cartomancia-baraja-espanola.jpg
+    coverImage: '/images/cartomancia-baraja-espanola.jpg',
+    amazonUrl: 'https://www.amazon.es/dp/B0HY3C8P7P',
+    isNew: true,
+  },
+  {
+    id: 'no-eres-antisocial', slug: 'no-eres-antisocial',
+    title: 'No eres antisocial: se te acaba la batería',
+    subtitle: 'Networking para introvertidos: 100 guiones y un plan de 21 días sin fingir extroversión',
+    authorIds: ['ignacio-villanueva'], authorNames: ['Ignacio Villanueva'],
+    categories: ['Desarrollo personal', 'Empresa y ventas'],
+    description: 'Llegas al evento con la batería al 20 %. Y aun así tienes que hablar. 100 guiones literales para conversar sin fingir extroversión.',
+    longDescription: 'No eres antisocial. Eres un profesional introvertido al que las conversaciones informales le cuestan el doble: no por falta de ideas, sino por falta de guion. Este libro no te pide que finjas ser extrovertido: te da el método PREPARA para preparar, entrar, conversar y cerrar sin improvisar a ciegas, 100 guiones literales en 10 escenas, soluciones para situaciones difíciles y un plan de acción de 21 días con presupuesto de energía social. Incluye material descargable e imprimible desde el código QR del interior.',
+    pages: 200, format: 'ebook y tapa blanda',
+    // Portada pendiente de subir al repo (binario): public/images/no-eres-antisocial.jpg
+    coverImage: '/images/no-eres-antisocial.jpg',
+    amazonUrl: 'https://www.amazon.es/dp/B0HY3NV4TP',
+    isNew: true,
+  },
+  {
     id: 'vete-a-freir-esparragos', slug: 'vete-a-freir-esparragos',
     title: 'Vete a freír espárragos (con copia a Dirección)',
     subtitle: 'Manual de defensa personal corporativa para decir «no» con una sonrisa, esquivar marrones ajenos y salir a tu hora sin pisar Recursos Humanos',
