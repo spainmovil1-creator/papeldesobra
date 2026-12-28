@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { LECTURAS } from '@/lib/lecturas';
 
 const SITE_URL = 'https://papeldesobra.com';
-const lectura = LECTURAS[0];
+const lectura = LECTURAS.find((l) => l.slug === 'el-domingo-que-me-sente-a-la-mesa')!;
 const url = `${SITE_URL}/lecturas/${lectura.slug}/`;
 
 export const metadata: Metadata = {
@@ -120,9 +120,7 @@ export default function LecturaPage() {
             </Link>
           </div>
           <p className="text-sm text-[#77736D] leading-relaxed">
-            Y si te has reconocido, sigue leyendo: próximamente, la escena de
-            oficina de <em>Vete a freír espárragos</em> y el barrio de 
-            <em>Aquí ya no vive nadie</em> también estarán en papeldesobra.com.
+            Y si te has reconocido, sigue leyendo: <Link href="/lecturas/el-acta-que-no-firme/" className="underline hover:text-[#713B40]">la escena de oficina de <em>Vete a freír espárragos</em></Link> y <Link href="/lecturas/la-ronda-de-las-once/" className="underline hover:text-[#713B40]">el barrio de <em>Aquí ya no vive nadie</em></Link> también están en papeldesobra.com.
           </p>
         </div>
       </article>

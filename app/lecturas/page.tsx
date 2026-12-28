@@ -61,11 +61,6 @@ export default function LecturasPage() {
             </Link>
           ))}
         </div>
-        <p className="text-sm text-[#77736D] leading-relaxed mt-14">
-          Próximamente: una escena de oficina de{' '}
-          <em>Vete a freír espárragos</em> y el barrio de{' '}
-          <em>Aquí ya no vive nadie</em>.
-        </p>
       </div>
     </section>
   );
