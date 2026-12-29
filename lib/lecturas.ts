@@ -15,6 +15,17 @@ export interface Lectura {
 
 export const LECTURAS: Lectura[] = [
   {
+    slug: 'la-tercera-carta',
+    title: 'La tercera carta',
+    kicker: 'Tirada inédita',
+    bookSlug: 'cartomancia-baraja-espanola',
+    bookTitle: 'Cartomancia con la Baraja Española',
+    authorName: 'Teresa S. Usera',
+    amazonUrl: 'https://www.amazon.es/dp/B0HY3C8P7P',
+    description:
+      'Tres cartas sobre el tapete por una pregunta de trabajo. La tercera no era la que esperaba. Una tirada completa, paso a paso, de Cartomancia con la Baraja Española.',
+  },
+  {
     slug: 'la-ronda-de-las-once',
     title: 'La ronda de las once',
     kicker: 'Escena inédita',
