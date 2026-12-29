@@ -15,6 +15,17 @@ export interface Lectura {
 
 export const LECTURAS: Lectura[] = [
   {
+    slug: 'la-factura-de-enero',
+    title: 'La factura de enero',
+    kicker: 'Caso inédito',
+    bookSlug: 'cobro-cuando-me-pagan',
+    bookTitle: 'Cobro cuando me pagan',
+    authorName: 'José M. Mestres',
+    amazonUrl: 'https://www.amazon.es/dp/B0HSP83F38',
+    description:
+      'Trabajo hecho en enero, factura en febrero y cobro en abril. Las excusas, semana a semana, y la del último día, que es la que se te queda grabada. Un caso inédito de Cobro cuando me pagan.',
+  },
+  {
     slug: 'la-siguiente-frase',
     title: 'La siguiente frase',
     kicker: 'Escena inédita',
