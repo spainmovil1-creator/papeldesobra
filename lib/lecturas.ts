@@ -15,6 +15,18 @@ export interface Lectura {
 
 export const LECTURAS: Lectura[] = [
   {
+    slug: 'la-colecta',
+    title: 'La colecta',
+    kicker: 'Escena inédita',
+    bookSlug: 'no-me-he-vuelto-borde',
+    bookTitle: 'No me he vuelto borde: antes era gratis',
+    authorName: 'T. S. Usera',
+    amazonUrl:
+      'https://www.amazon.es/dp/B0HX48HYCM?maas=maas_adg_B1A521477713AD55A30613C71B20CCD_afap_abs&ref_=aa_maas&tag=maas',
+    description:
+      'En la oficina soy la que organiza los cumpleaños, la colecta y la cesta de Navidad. Nadie me lo pidió. Nadie me lo agradece. Ayer escribieron mi nombre otra vez en el grupo del trabajo y contesté una sola frase. Una escena inédita de Marta, la protagonista de No me he vuelto borde: antes era gratis.',
+  },
+  {
     slug: 'cuatro-minutos',
     title: 'Cuatro minutos',
     kicker: 'Escena inédita',
