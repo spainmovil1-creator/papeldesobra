@@ -50,7 +50,7 @@ export const INITIAL_BOOKS: Book[] = [
     categories: ['Guías prácticas'],
     description: 'Aprende a leer la baraja española desde cero: las 48 cartas, cerca de 200 combinaciones y 15 tiradas paso a paso.',
     longDescription: 'Método completo de cartomancia con la baraja española de 48 cartas: historia y método, el significado de cada carta, cerca de 200 combinaciones, 15 tiradas explicadas paso a paso, tiempos y respuesta de sí o no, resolución de problemas, ejercicios prácticos y plantillas para llevar tu diario de lecturas. Para aprender desde cero, sin memorizar a ciegas.',
-    pages: 278, format: 'ebook y tapa blanda',
+    pages: 278, format: 'ebook, tapa blanda y tapa dura',
     // Portada pendiente de subir al repo (binario): public/images/cartomancia-baraja-espanola.jpg
     coverImage: '/images/cartomancia-baraja-espanola.jpg',
     amazonUrl: 'https://www.amazon.es/dp/B0HY3C8P7P',
