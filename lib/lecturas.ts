@@ -24,7 +24,7 @@ export const LECTURAS: Lectura[] = [
     amazonUrl:
       'https://www.amazon.es/dp/B0HR26WDXD?maas=maas_adg_812D1269C0D37953A1B34F51BDF5AE61_afap_abs&ref_=aa_maas&tag=maas',
     description:
-      'Mi primera entrevista duró cuatro minutos. No me preguntaron qué sabía hacer: me preguntaron si aceptaba el sueldo antes de sentarme. Contesté una cosa y no me contrataron. Una escena inédita de Te prometieron un futuro. Te ha tocado otro.',
+      'Mi primera entrevista duró cuatro minutos. No me preguntaron qué sabía hacer: me pidieron disponibilidad total, tardes y algún sábado «cuando haga falta». Hice una sola pregunta y no me contrataron. Una escena inédita de Te prometieron un futuro. Te ha tocado otro.',
   },
   {
     slug: 'la-factura-de-enero',
