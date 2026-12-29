@@ -15,6 +15,18 @@ export interface Lectura {
 
 export const LECTURAS: Lectura[] = [
   {
+    slug: 'la-carta',
+    title: 'La carta',
+    kicker: 'Escena inédita',
+    bookSlug: 'aqui-ya-no-vive-nadie',
+    bookTitle: 'Aquí ya no vive nadie',
+    authorName: 'José M. Mestres',
+    amazonUrl:
+      'https://www.amazon.es/dp/B0HRZLXM59?maas=maas_adg_A3F67E6A94E0FD3499BD28C370989F4C_afap_abs&ref_=aa_maas&tag=maas',
+    description:
+      'A mi vecina le han subido el alquiler un cuarenta por ciento. Tiene ochenta años y lleva cincuenta en el piso. Ayer bajó al portal con una carta en la mano y me pidió que la acompañara. Una escena inédita de Aquí ya no vive nadie.',
+  },
+  {
     slug: 'domingo-once-de-la-noche',
     title: 'Domingo, once de la noche',
     kicker: 'Escena inédita',
