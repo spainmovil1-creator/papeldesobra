@@ -21,7 +21,7 @@ export const LECTURAS: Lectura[] = [
     bookSlug: 'aqui-ya-no-vive-nadie',
     bookTitle: 'Aquí ya no vive nadie',
     authorName: 'José M. Mestres',
-    amazonUrl: 'https://www.amazon.es/dp/B0HRZLXM59',
+    amazonUrl: 'https://www.amazon.es/dp/B0HRZLXM59?maas=maas_adg_A3F67E6A94E0FD3499BD28C370989F4C_afap_abs&ref_=aa_maas&tag=maas',
     description:
       'Veinticinco llaves en una caja, veinticinco pisos y seis que no existen para el Gobierno. Una escena inédita de Curro, el hombre de las cajas de llaves de Aquí ya no vive nadie.',
   },
@@ -32,7 +32,7 @@ export const LECTURAS: Lectura[] = [
     bookSlug: 'vete-a-freir-esparragos',
     bookTitle: 'Vete a freír espárragos (con copia a Dirección)',
     authorName: 'José M. Mestres',
-    amazonUrl: 'https://www.amazon.es/dp/B0HX45ZFFS',
+    amazonUrl: 'https://www.amazon.es/dp/B0HX45ZFFS?maas=maas_adg_3A46BEE1373ABB2EC29EAB714BBBF629_afap_abs&ref_=aa_maas&tag=maas',
     description:
       'Tu jefe no quiere tu opinión: quiere tu firma debajo de la suya. Una escena inédita de oficina de Vete a freír espárragos (con copia a Dirección).',
   },
@@ -43,7 +43,7 @@ export const LECTURAS: Lectura[] = [
     bookSlug: 'no-me-he-vuelto-borde',
     bookTitle: 'No me he vuelto borde: antes era gratis',
     authorName: 'T. S. Usera',
-    amazonUrl: 'https://www.amazon.es/dp/B0HX48HYCM',
+    amazonUrl: 'https://www.amazon.es/dp/B0HX48HYCM?maas=maas_adg_B1A521477713AD55A30613C71B20CCD_afap_abs&ref_=aa_maas&tag=maas',
     description:
       'Catorce mensajes en el grupo familiar y una sola frase por respuesta. Un capítulo inédito de Marta, la protagonista de No me he vuelto borde: antes era gratis.',
   },
