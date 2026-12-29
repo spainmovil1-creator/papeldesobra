@@ -15,6 +15,18 @@ export interface Lectura {
 
 export const LECTURAS: Lectura[] = [
   {
+    slug: 'domingo-once-de-la-noche',
+    title: 'Domingo, once de la noche',
+    kicker: 'Escena inédita',
+    bookSlug: 'vete-a-freir-esparragos',
+    bookTitle: 'Vete a freír espárragos (con copia a Dirección)',
+    authorName: 'José M. Mestres',
+    amazonUrl:
+      'https://www.amazon.es/dp/B0HX45ZFFS?maas=maas_adg_3A46BEE1373ABB2EC29EAB714BBBF629_afap_abs&ref_=aa_maas&tag=maas',
+    description:
+      'Tu jefe te escribe el domingo a las once de la noche. No es urgencia: es costumbre. Contesté una sola línea y el lunes no me miró a la cara. Una escena inédita de Vete a freír espárragos (con copia a Dirección).',
+  },
+  {
     slug: 'la-colecta',
     title: 'La colecta',
     kicker: 'Escena inédita',
