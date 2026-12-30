@@ -69,7 +69,7 @@ export const LECTURAS: Lectura[] = [
     bookSlug: 'cobro-cuando-me-pagan',
     bookTitle: 'Cobro cuando me pagan',
     authorName: 'José M. Mestres',
-    amazonUrl: 'https://www.amazon.es/dp/B0HSP83F38',
+    amazonUrl: 'https://www.amazon.es/dp/B0HSP83F38?maas=maas_adg_14389B372F3295D22083450AEFB0DD0E_afap_abs&ref_=aa_maas&tag=maas',
     description:
       'Trabajo hecho en enero, factura en febrero y cobro en abril. Las excusas, semana a semana, y la del último día, que es la que se te queda grabada. Un caso inédito de Cobro cuando me pagan.',
   },
