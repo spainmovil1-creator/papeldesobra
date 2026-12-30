@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     })),
     { url: `${SITE_URL}/lecturas/`, changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${SITE_URL}/proximos-lanzamientos/`, changeFrequency: 'weekly', priority: 0.9 },
     ...LECTURAS.map((lectura) => ({
       url: `${SITE_URL}/lecturas/${lectura.slug}/`,
       changeFrequency: 'monthly' as const,
