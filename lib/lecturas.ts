@@ -80,7 +80,8 @@ export const LECTURAS: Lectura[] = [
     bookSlug: 'no-eres-antisocial',
     bookTitle: 'No eres antisocial: se te acaba la batería',
     authorName: 'Ignacio Villanueva',
-    amazonUrl: 'https://www.amazon.es/dp/B0HY3NV4TP',
+    amazonUrl:
+      'https://www.amazon.es/dp/B0HY3NV4TP?maas=maas_adg_897708E0795248ED182B8458509A02C5_afap_abs&ref_=aa_maas&tag=maas',
     description:
       'Un desconocido te pregunta a qué te dedicas y la conversación muere en tu respuesta. La frase que la revive, con dos variantes para jefes y para quien acapara. Una escena inédita de No eres antisocial.',
   },
@@ -91,7 +92,8 @@ export const LECTURAS: Lectura[] = [
     bookSlug: 'cartomancia-baraja-espanola',
     bookTitle: 'Cartomancia con la Baraja Española',
     authorName: 'Teresa S. Usera',
-    amazonUrl: 'https://www.amazon.es/dp/B0HY3C8P7P',
+    amazonUrl:
+      'https://www.amazon.es/dp/B0HY3C8P7P?maas=maas_adg_0B11AECFFD5398903B80CF146B93D835_afap_abs&ref_=aa_maas&tag=maas',
     description:
       'Tres cartas sobre el tapete por una pregunta de trabajo. La tercera no era la que esperaba. Una tirada completa, paso a paso, de Cartomancia con la Baraja Española.',
   },
