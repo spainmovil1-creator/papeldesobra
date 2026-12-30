@@ -19,9 +19,13 @@ export default function ProximoCover({
   const [failed, setFailed] = useState(false);
 
   return (
-    <div className="relative w-36 sm:w-40 shrink-0 aspect-[2/3] border border-[#DED7CC] bg-[#20201E] overflow-hidden">
+    <div
+      className={`relative w-44 sm:w-52 shrink-0 self-start border border-[#CFC6B8] bg-white shadow-[0_10px_30px_rgba(32,32,30,0.18)] overflow-hidden ${
+        loaded ? '' : 'aspect-[2/3]'
+      }`}
+    >
       {/* Reserva tipografica: visible hasta que la portada cargue */}
-      <div className="absolute inset-0 flex flex-col justify-between p-4 text-[#FCFAF6]">
+      <div className="absolute inset-0 flex flex-col justify-between bg-[#20201E] p-4 text-[#FCFAF6]">
         <span className="text-[10px] uppercase tracking-[0.25em] text-[#DED7CC]">
           Papel de Sobra
         </span>
@@ -38,7 +42,7 @@ export default function ProximoCover({
           loading="lazy"
           onLoad={() => setLoaded(true)}
           onError={() => setFailed(true)}
-          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${
+          className={`relative block h-auto w-full object-contain transition-opacity duration-300 ${
             loaded ? 'opacity-100' : 'opacity-0'
           }`}
         />
