@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { PROXIMOS_LANZAMIENTOS } from '@/lib/proximos';
 import { INITIAL_BOOKS } from '@/lib/books';
 import { LECTURAS } from '@/lib/lecturas';
+import ProximoCover from '@/components/ProximoCover';
 
 const SITE_URL = 'https://papeldesobra.com';
 
@@ -73,19 +74,29 @@ export default function ProximosLanzamientosPage() {
                   Previsto: {libro.plannedDate}
                 </span>
               </div>
-              {/* Tarjeta tipografica: aun no hay portada en la web */}
-              <h2 className="font-serif text-3xl md:text-4xl font-medium leading-tight mb-2">
-                {libro.title}
-              </h2>
-              {libro.subtitle && (
-                <p className="font-serif italic text-lg text-[#713B40] mb-3">
-                  {libro.subtitle}
-                </p>
-              )}
-              <p className="text-sm uppercase tracking-wider text-[#77736D] mb-5">
-                {libro.authorName}
-              </p>
-              <p className="text-[#20201E]/85 leading-relaxed">{libro.description}</p>
+              <div className="flex flex-col sm:flex-row gap-6 md:gap-8">
+                {/* Portada real de public/images; si el JPG aun no esta
+                    subido, ProximoCover muestra la tarjeta tipografica. */}
+                <ProximoCover
+                  src={libro.coverImage}
+                  title={libro.title}
+                  authorName={libro.authorName}
+                />
+                <div>
+                  <h2 className="font-serif text-3xl md:text-4xl font-medium leading-tight mb-2">
+                    {libro.title}
+                  </h2>
+                  {libro.subtitle && (
+                    <p className="font-serif italic text-lg text-[#713B40] mb-3">
+                      {libro.subtitle}
+                    </p>
+                  )}
+                  <p className="text-sm uppercase tracking-wider text-[#77736D] mb-5">
+                    {libro.authorName}
+                  </p>
+                  <p className="text-[#20201E]/85 leading-relaxed">{libro.description}</p>
+                </div>
+              </div>
             </article>
           ))}
         </div>
