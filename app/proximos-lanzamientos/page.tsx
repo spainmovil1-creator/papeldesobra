@@ -90,6 +90,12 @@ export default function ProximosLanzamientosPage() {
                 </p>
               </div>
             </div>
+            <p className="border-l-2 border-[#A38B68] pl-4 mb-8 text-[#FCFAF6]/90 leading-relaxed">
+              Estás entre los primeros: este libro aún no está a la venta. Los
+              lectores anticipados lo leen completo antes que nadie, pero solo
+              durante un tiempo limitado. Cuando se cierre esta promoción, el
+              libro pasará a venderse en Amazon y ya no podrá descargarse aquí.
+            </p>
             {/* Formulario MailerLite específico del piloto. */}
             <MailerLiteForm />
           </article>
