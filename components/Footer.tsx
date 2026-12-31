@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { Instagram, Mail, ArrowUp } from 'lucide-react';
+import { Instagram, Facebook, Music2, Youtube, Mail, ArrowUp } from 'lucide-react';
 
 interface FooterProps {
   setActiveSection: (section: string) => void;
@@ -75,6 +75,24 @@ export default function Footer({ setActiveSection }: FooterProps) {
                 <a href="https://www.instagram.com/papel_de_sobra/" target="_blank" rel="noopener noreferrer" className="flex items-center space-x-2 hover:text-[#FCFAF6] transition-colors">
                   <Instagram className="w-4 h-4 text-[#A38B68]" />
                   <span>Instagram (@papel_de_sobra)</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.facebook.com/profile.php?id=61597995111510" target="_blank" rel="noopener noreferrer" className="flex items-center space-x-2 hover:text-[#FCFAF6] transition-colors">
+                  <Facebook className="w-4 h-4 text-[#A38B68]" />
+                  <span>Facebook (Papel de Sobra)</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.tiktok.com/@papel_de_sobra" target="_blank" rel="noopener noreferrer" className="flex items-center space-x-2 hover:text-[#FCFAF6] transition-colors">
+                  <Music2 className="w-4 h-4 text-[#A38B68]" />
+                  <span>TikTok (@papel_de_sobra)</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.youtube.com/@PAPELDESOBRA" target="_blank" rel="noopener noreferrer" className="flex items-center space-x-2 hover:text-[#FCFAF6] transition-colors">
+                  <Youtube className="w-4 h-4 text-[#A38B68]" />
+                  <span>YouTube (@PAPELDESOBRA)</span>
                 </a>
               </li>
               <li>
