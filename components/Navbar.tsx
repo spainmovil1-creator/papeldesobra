@@ -90,6 +90,12 @@ export default function Navbar({ activeSection, setActiveSection, onOpenSearch }
           >
             Lecturas
           </a>
+          <a
+            href="/proximos-lanzamientos/"
+            className="text-sm tracking-wide transition-all relative py-1 font-sans text-[#20201E]/80 hover:text-[#713B40]"
+          >
+            Próximos lanzamientos
+          </a>
         </nav>
 
         {/* Actions */}
@@ -136,6 +142,12 @@ export default function Navbar({ activeSection, setActiveSection, onOpenSearch }
               className="text-left text-lg font-serif py-2 border-b border-[#DED7CC]/40 transition-colors text-[#20201E]"
             >
               Lecturas
+            </a>
+            <a
+              href="/proximos-lanzamientos/"
+              className="text-left text-lg font-serif py-2 border-b border-[#DED7CC]/40 transition-colors text-[#20201E]"
+            >
+              Próximos lanzamientos
             </a>
           </nav>
         </div>
