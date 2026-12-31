@@ -4,6 +4,7 @@ import { PROXIMOS_LANZAMIENTOS } from '@/lib/proximos';
 import { INITIAL_BOOKS } from '@/lib/books';
 import { LECTURAS } from '@/lib/lecturas';
 import ProximoCover from '@/components/ProximoCover';
+import MailerLiteForm from '@/components/MailerLiteForm';
 
 const SITE_URL = 'https://papeldesobra.com';
 
@@ -101,40 +102,9 @@ export default function ProximosLanzamientosPage() {
           ))}
         </div>
 
-        {/* Lista de espera: todavia sin montar. Formulario desactivado a
-            proposito; no recoge correos ni promete ninguna descarga. */}
+        {/* Lista de espera real de MailerLite (grupo Lectores anticipados). */}
         <div className="mt-16 bg-[#20201E] text-[#FCFAF6] p-8 md:p-10">
-          <span className="text-xs uppercase tracking-[0.25em] text-[#DED7CC] block mb-2">
-            Lista de espera
-          </span>
-          <h2 className="font-serif text-3xl font-medium mb-3">
-            Sé de los primeros en leerlos
-          </h2>
-          <p className="text-[#DED7CC] leading-relaxed mb-6 max-w-2xl">
-            Estamos preparando la lista de lectores anticipados: un aviso el
-            día de cada lanzamiento y, en algunos títulos, la posibilidad de
-            leerlo antes de que salga a la venta. Muy pronto podrás dejar
-            aquí tu correo.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-3 max-w-xl">
-            <input
-              type="email"
-              disabled
-              placeholder="Tu correo electrónico (próximamente)"
-              aria-label="Tu correo electrónico, lista de espera próximamente"
-              className="flex-1 bg-[#FCFAF6]/10 border border-[#DED7CC]/40 px-4 py-3 text-[#FCFAF6] placeholder:text-[#DED7CC]/70 cursor-not-allowed"
-            />
-            <button
-              type="button"
-              disabled
-              className="bg-[#713B40]/60 text-[#FCFAF6] px-6 py-3 text-sm uppercase tracking-wider cursor-not-allowed"
-            >
-              Próximamente
-            </button>
-          </div>
-          <p className="text-xs text-[#DED7CC]/80 mt-4">
-            La lista aún no está abierta: este formulario no recoge correos todavía.
-          </p>
+          <MailerLiteForm />
         </div>
 
         {/* Escaparate de libros ya publicados */}
