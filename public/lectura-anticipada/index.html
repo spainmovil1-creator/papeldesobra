@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Tu libro anticipado · Papel de Sobra</title>
+  <style>
+    :root {
+      --bg: #F5F1E9;
+      --card: #FCFAF6;
+      --text: #20201E;
+      --muted: #77736D;
+      --accent: #713B40;
+      --accent-hover: #5d2f34;
+      --bronze: #A38B68;
+      --border: #DED7CC;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem 4rem;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+    .brand {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--border);
+      background: var(--card);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 2.1rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+      color: var(--text);
+    }
+    header p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 580px;
+      margin: 0 auto;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.75rem;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+      margin-bottom: 1.5rem;
+    }
+    .card h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+    .card p {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 0.75rem;
+    }
+    .card p:last-child {
+      margin-bottom: 0;
+    }
+    .card ol {
+      color: var(--muted);
+      font-size: 0.98rem;
+      padding-left: 1.4rem;
+    }
+    .card ol li {
+      margin-bottom: 0.4rem;
+    }
+    .card a {
+      color: var(--accent);
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.5rem;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+    .btn-secondary {
+      background-color: #ffffff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover {
+      border-color: var(--bronze);
+      background-color: var(--bg);
+    }
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    footer a {
+      color: var(--accent);
+    }
+    @media (max-width: 520px) {
+      h1 { font-size: 1.65rem; }
+      .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">Papel de Sobra · Lectura anticipada</div>
+      <h1>Tu libro anticipado</h1>
+      <p>Gracias por leer «Somos una familia (y tú pagas la cena)» antes de que salga a la venta. Descárgalo en el formato que prefieras.</p>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>Descarga el libro completo</h2>
+        <p>El EPUB es el formato para Kindle, Kobo y la mayoría de aplicaciones de lectura. El PDF se lee en cualquier ordenador, tableta o móvil.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="somos-una-familia.epub" download="Somos-una-familia-y-tu-pagas-la-cena.epub">Descargar EPUB</a>
+          <a class="btn btn-secondary" href="somos-una-familia.pdf" download="Somos-una-familia-y-tu-pagas-la-cena.pdf">Descargar PDF</a>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>¿Lo quieres en tu Kindle?</h2>
+        <ol>
+          <li>Descarga el EPUB con el botón de arriba.</li>
+          <li>Entra en <a href="https://www.amazon.es/sendtokindle" target="_blank" rel="noopener">amazon.es/sendtokindle</a> y arrastra el archivo EPUB.</li>
+          <li>Elige tu Kindle o la app de Kindle y pulsa enviar.</li>
+          <li>En unos minutos lo tendrás en tu biblioteca.</li>
+        </ol>
+        <p style="margin-top: 0.75rem;">También puedes mandarlo por correo electrónico a tu dirección Kindle personal, con el EPUB adjunto.</p>
+      </section>
+
+      <section class="card">
+        <h2>Y cuando salga a la venta…</h2>
+        <p>Cuando el libro salga a la venta te avisaremos por correo. Si te gusta, una reseña honesta en Amazon nos ayuda mucho; si no te gusta, también queremos saberlo. Sin compromiso.</p>
+      </section>
+    </main>
+
+    <footer>
+      <p><a href="https://papeldesobra.com">papeldesobra.com</a> · Libros para entender el presente</p>
+    </footer>
+  </div>
+</body>
+</html>
