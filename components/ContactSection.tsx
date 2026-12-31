@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { Mail, Instagram, Download } from 'lucide-react';
+import { Mail, Instagram, Facebook, Music2, Youtube, Download } from 'lucide-react';
 
 // Sin formularios: el contacto es por correo y los recursos gratuitos se
 // descargan en sus paginas. El boletin se conectara a MailerLite cuando
@@ -20,7 +20,7 @@ export default function ContactSection() {
               </h2>
               <p className="font-sans text-base text-[#77736D] leading-relaxed">
                 Para cualquier consulta sobre nuestros libros, escríbenos por correo
-                o síguenos en Instagram.
+                o síguenos en nuestras redes sociales.
               </p>
             </div>
             <div className="space-y-6 pt-4">
@@ -43,6 +43,39 @@ export default function ContactSection() {
                   <h4 className="font-serif text-lg font-medium text-[#20201E]">Instagram</h4>
                   <a href="https://www.instagram.com/papel_de_sobra/" target="_blank" rel="noopener noreferrer" className="font-sans text-sm text-[#77736D] hover:text-[#713B40] underline">
                     @papel_de_sobra
+                  </a>
+                </div>
+              </div>
+              <div className="flex items-start space-x-4">
+                <div className="p-3 bg-[#FCFAF6] border border-[#DED7CC] text-[#713B40]">
+                  <Facebook className="w-5 h-5" />
+                </div>
+                <div>
+                  <h4 className="font-serif text-lg font-medium text-[#20201E]">Facebook</h4>
+                  <a href="https://www.facebook.com/profile.php?id=61597995111510" target="_blank" rel="noopener noreferrer" className="font-sans text-sm text-[#77736D] hover:text-[#713B40] underline">
+                    Papel de Sobra
+                  </a>
+                </div>
+              </div>
+              <div className="flex items-start space-x-4">
+                <div className="p-3 bg-[#FCFAF6] border border-[#DED7CC] text-[#713B40]">
+                  <Music2 className="w-5 h-5" />
+                </div>
+                <div>
+                  <h4 className="font-serif text-lg font-medium text-[#20201E]">TikTok</h4>
+                  <a href="https://www.tiktok.com/@papel_de_sobra" target="_blank" rel="noopener noreferrer" className="font-sans text-sm text-[#77736D] hover:text-[#713B40] underline">
+                    @papel_de_sobra
+                  </a>
+                </div>
+              </div>
+              <div className="flex items-start space-x-4">
+                <div className="p-3 bg-[#FCFAF6] border border-[#DED7CC] text-[#713B40]">
+                  <Youtube className="w-5 h-5" />
+                </div>
+                <div>
+                  <h4 className="font-serif text-lg font-medium text-[#20201E]">YouTube</h4>
+                  <a href="https://www.youtube.com/@PAPELDESOBRA" target="_blank" rel="noopener noreferrer" className="font-sans text-sm text-[#77736D] hover:text-[#713B40] underline">
+                    @PAPELDESOBRA
                   </a>
                 </div>
               </div>
