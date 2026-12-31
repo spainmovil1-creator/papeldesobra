@@ -5,7 +5,7 @@ import Script from 'next/script';
 
 declare global {
   interface Window {
-    ml_webform_success_50550935?: () => void;
+    ml_webform_success_50552662?: () => void;
   }
 }
 
@@ -13,30 +13,29 @@ export default function MailerLiteForm() {
   const [success, setSuccess] = useState(false);
 
   useEffect(() => {
-    window.ml_webform_success_50550935 = () => setSuccess(true);
+    window.ml_webform_success_50552662 = () => setSuccess(true);
     fetch(
-      'https://assets.mailerlite.com/jsonp/2896307/forms/208363349649393480/takel',
+      'https://assets.mailerlite.com/jsonp/2896307/forms/208367539581880020/takel',
     ).catch(() => undefined);
     return () => {
-      delete window.ml_webform_success_50550935;
+      delete window.ml_webform_success_50552662;
     };
   }, []);
 
   return (
     <div
-      id="mlb2-50550935"
-      className="ml-form-embedContainer ml-subscribe-form ml-subscribe-form-50550935"
+      id="mlb2-50552662"
+      className="ml-form-embedContainer ml-subscribe-form ml-subscribe-form-50552662"
     >
       <span className="text-xs uppercase tracking-[0.25em] text-[#DED7CC] block mb-2">
-        Lista de espera
+        Libro anticipado
       </span>
       <h2 className="font-serif text-3xl font-medium mb-3">
-        Sé de los primeros en leerlos
+        Lee «Somos una familia (y tú pagas la cena)» antes de que salga a la venta
       </h2>
       <p className="text-[#DED7CC] leading-relaxed mb-6 max-w-2xl">
-        Déjanos tu correo y te avisaremos cuando puedas leer nuestros próximos
-        libros antes de que salgan a la venta. Sin spam: solo novedades de
-        Papel de Sobra.
+        Déjanos tu correo y te mandamos el libro completo en EPUB y PDF.
+        Sin spam: solo novedades de Papel de Sobra.
       </p>
 
       {success ? (
@@ -44,14 +43,14 @@ export default function MailerLiteForm() {
           <h3 className="font-serif text-2xl font-medium mb-2">Casi está</h3>
           <p className="text-[#DED7CC] leading-relaxed max-w-2xl">
             Te hemos enviado un correo de confirmación. Pulsa el enlace que
-            lleva dentro y quedarás dentro de la lista de lectores anticipados.
-            Si no lo ves, mira en spam o promociones.
+            lleva dentro y te mandamos «Somos una familia (y tú pagas la
+            cena)» completo. Si no lo ves, mira en spam o promociones.
           </p>
         </div>
       ) : (
         <form
           className="ml-block-form row-form max-w-xl"
-          action="https://assets.mailerlite.com/jsonp/2896307/forms/208363349649393480/subscribe"
+          action="https://assets.mailerlite.com/jsonp/2896307/forms/208367539581880020/subscribe"
           data-code=""
           method="post"
           target="_blank"
@@ -78,9 +77,9 @@ export default function MailerLiteForm() {
             <label className="flex items-start gap-3 cursor-pointer text-sm leading-relaxed text-[#DED7CC]">
               <input type="checkbox" required className="mt-1 shrink-0" />
               <span className="label-description">
-                Acepto recibir correos de Papel de Sobra con novedades y libros
-                anticipados. Puedo darme de baja en cualquier momento. He leído
-                la política de privacidad.
+                Acepto recibir el libro y correos de Papel de Sobra con
+                novedades y libros anticipados. Puedo darme de baja en
+                cualquier momento. He leído la política de privacidad
               </span>
             </label>
           </div>
@@ -98,7 +97,7 @@ export default function MailerLiteForm() {
               type="submit"
               className="primary bg-[#713B40] hover:bg-[#5d3035] transition-colors text-[#FCFAF6] px-6 py-3 text-sm uppercase tracking-wider"
             >
-              Quiero leerlos antes
+              Quiero leerlo
             </button>
             <button
               disabled

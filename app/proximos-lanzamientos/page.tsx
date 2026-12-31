@@ -11,12 +11,12 @@ const SITE_URL = 'https://papeldesobra.com';
 export const metadata: Metadata = {
   title: 'Próximos lanzamientos | Papel de Sobra',
   description:
-    'Los próximos libros de Papel de Sobra: títulos en preparación, fechas previstas y lista de espera para lectores anticipados.',
+    'Los próximos libros de Papel de Sobra: lee «Somos una familia (y tú pagas la cena)» antes de que salga a la venta y descubre los títulos en preparación.',
   alternates: { canonical: `${SITE_URL}/proximos-lanzamientos/` },
   openGraph: {
     title: 'Próximos lanzamientos | Papel de Sobra',
     description:
-      'Los próximos libros de Papel de Sobra: títulos en preparación, fechas previstas y lista de espera para lectores anticipados.',
+      'Los próximos libros de Papel de Sobra: lee «Somos una familia (y tú pagas la cena)» antes de que salga a la venta y descubre los títulos en preparación.',
     type: 'website',
     locale: 'es_ES',
     url: `${SITE_URL}/proximos-lanzamientos/`,
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Próximos lanzamientos | Papel de Sobra',
     description:
-      'Los próximos libros de Papel de Sobra: títulos en preparación, fechas previstas y lista de espera para lectores anticipados.',
+      'Los próximos libros de Papel de Sobra: lee «Somos una familia (y tú pagas la cena)» antes de que salga a la venta y descubre los títulos en preparación.',
     images: ['/images/logo-papel-de-sobra.jpeg'],
   },
 };
@@ -45,6 +45,12 @@ export default function ProximosLanzamientosPage() {
     INITIAL_BOOKS.find((book) => book.slug === slug),
   ).filter((book): book is NonNullable<typeof book> => Boolean(book));
   const lectura = LECTURAS[0];
+  const piloto = PROXIMOS_LANZAMIENTOS.find(
+    (libro) => libro.slug === 'somos-una-familia',
+  );
+  const resto = PROXIMOS_LANZAMIENTOS.filter(
+    (libro) => libro.slug !== 'somos-una-familia',
+  );
 
   return (
     <section className="py-16 md:py-24">
@@ -56,13 +62,41 @@ export default function ProximosLanzamientosPage() {
           Próximos lanzamientos
         </h1>
         <p className="text-base md:text-lg text-[#77736D] leading-relaxed mb-14 max-w-2xl">
-          Estos libros todavía no están a la venta. Aquí puedes ver qué viene,
-          cuándo está previsto y apuntarte a la lista de espera para enterarte
-          el día que salgan.
+          Estos libros todavía no están a la venta. El primero puedes leerlo
+          ya, completo y antes que nadie, dejándonos tu correo. Los demás
+          vienen detrás.
         </p>
 
+        {piloto && (
+          <article className="bg-[#20201E] text-[#FCFAF6] p-8 md:p-10 mb-8">
+            <span className="text-xs uppercase tracking-widest text-[#DED7CC] block mb-3">
+              {piloto.category} · Libro anticipado
+            </span>
+            <div className="flex flex-col sm:flex-row gap-6 md:gap-8 mb-8">
+              <ProximoCover
+                src={piloto.coverImage}
+                title={piloto.title}
+                authorName={piloto.authorName}
+              />
+              <div>
+                <h2 className="font-serif text-3xl md:text-4xl font-medium leading-tight mb-2">
+                  {piloto.title}
+                </h2>
+                <p className="text-sm uppercase tracking-wider text-[#DED7CC] mb-5">
+                  {piloto.authorName}
+                </p>
+                <p className="text-[#FCFAF6]/85 leading-relaxed">
+                  {piloto.description}
+                </p>
+              </div>
+            </div>
+            {/* Formulario MailerLite específico del piloto. */}
+            <MailerLiteForm />
+          </article>
+        )}
+
         <div className="space-y-8">
-          {PROXIMOS_LANZAMIENTOS.map((libro) => (
+          {resto.map((libro) => (
             <article
               key={libro.slug}
               className="bg-[#FCFAF6] border border-[#DED7CC] p-8 md:p-10"
@@ -72,7 +106,7 @@ export default function ProximosLanzamientosPage() {
                   {libro.category}
                 </span>
                 <span className="text-xs uppercase tracking-widest text-[#77736D]">
-                  Previsto: {libro.plannedDate}
+                  Próximamente
                 </span>
               </div>
               <div className="flex flex-col sm:flex-row gap-6 md:gap-8">
@@ -100,11 +134,6 @@ export default function ProximosLanzamientosPage() {
               </div>
             </article>
           ))}
-        </div>
-
-        {/* Lista de espera real de MailerLite (grupo Lectores anticipados). */}
-        <div className="mt-16 bg-[#20201E] text-[#FCFAF6] p-8 md:p-10">
-          <MailerLiteForm />
         </div>
 
         {/* Escaparate de libros ya publicados */}
